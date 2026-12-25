@@ -1,0 +1,11 @@
+{
+  "name": "vangogh-solo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "《拯救梵高》单人版（Saving Van Gogh Solo）— Three.js 3D 四幕入画冒险源码与单页构建工具",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/build.mjs --check"
+  }
+}

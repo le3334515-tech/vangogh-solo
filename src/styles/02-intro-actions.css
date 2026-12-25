@@ -1,0 +1,96 @@
+
+.primary{gap:17px}
+
+#intro .actions{display:flex;align-items:center}
+
+#game.gallery #veil{background:linear-gradient(90deg,#0c242fce,transparent 54%),linear-gradient(0deg,#14282c80,transparent 14%)}
+#game.gallery canvas{cursor:grab}#game.gallery canvas:active{cursor:grabbing}
+
+#mission{position:absolute;top:calc(var(--top) + 58px);left:var(--m);display:flex;align-items:center;gap:8px;line-height:1.15}
+#stamps{display:flex;gap:6px}
+.seal{border:1px dashed #fff8d6c2;border-radius:50%;height:29px;width:29px;display:grid;place-items:center;background:#1333348c;color:#fff5d6ad;box-shadow:inset 0 0 0 3px #fff3c014}
+.seal svg{width:17px;height:17px}
+.seal.got{background:#ffdb7f;color:#133535;border:1px solid #fff6c8;box-shadow:0 1px 9px #ffb63790,inset 0 0 0 2px #f1bb57}
+.seal.live{color:#e3fcf0;border-color:#b1fff0;background:#147372d4}
+#through{background:#0e3438bc;border-radius:16px;padding:6px 9px;font-size:12px;color:#dcfff4}
+#dash{position:absolute;bottom:var(--bot);right:var(--m);text-shadow:0 1px 5px #0c252a;display:flex;gap:10px;flex-direction:row-reverse}
+#dashIcon{position:relative;display:grid;place-items:center;height:62px;width:62px;color:#fff4cf;border-radius:50%;background:conic-gradient(#ffd057 var(--fuel,0%),#fff2bb38 0);box-shadow:0 3px 12px #0b262341;transition:box-shadow .25s}
+#dashIcon:before{content:"";position:absolute;inset:4px;border-radius:50%;background:#132f37db}
+#dashIcon svg{position:relative;width:31px;height:31px;stroke-width:1.45}
+#dashLabel{font-size:13px;line-height:1.6;text-align:right}
+#dashLabel strong{display:block;font:17px var(--serif);letter-spacing:.08em}
+#dashLabel em{font-style:normal;opacity:.92}
+#dash.ready #dashIcon:before{background:#ffdc79}
+#dash.ready #dashIcon{color:#173431;box-shadow:0 0 15px #ffe166e0,inset 0 0 0 2px #fff7d4}
+#dash.on #dashIcon:before{background:#d04c2d}
+#dash.on #dashIcon{color:#fff5d8}
+#dash.touch{right:calc(var(--m) + 91px);flex-direction:column;gap:2px}#dash.touch #dashLabel{text-align:center}
+#dash.touch strong{font-size:14px}#dash.touch em{display:none}
+#dstory{margin:15px auto 1px;line-height:1.7;font:15px/1.7 var(--serif);color:#ffdea3;white-space:pre-line}
+#dstory:empty{display:none}
+#card{width:min(480px,92vw)}#stats{gap:8px;margin:16px 0}#stats strong{font-size:21px}
+#desc{font-size:16px;line-height:1.68}
+#perks{font-size:12px;color:#fff5d2ad;letter-spacing:.05em}
+#keys{gap:18px}
+#action{bottom:var(--bot)}
+#hint{max-width:63vw;text-align:center;white-space:normal}
+@media(max-width:950px){#keys{gap:10px;font-size:12px}#credit{display:none}#hint{max-width:47vw;font-size:13px;padding:9px 13px}}
+@media(max-width:740px),(max-height:510px){
+
+#mission{top:calc(var(--top) + 42px)}
+#dashIcon{height:53px;width:53px}#dashIcon svg{width:25px;height:25px}
+#dashLabel strong{font-size:15px}
+.seal{width:23px;height:23px}.seal svg{width:15px;height:15px}
+
+#stats{margin:10px 0;padding:10px 0}#stats strong{font-size:18px}#desc,#dstory{font-size:14px}
+}
+@media(orientation:portrait){
+#track{top:calc(var(--top) + 76px);width:58vw}
+#through{font-size:11px;padding:5px 7px}
+#hint{bottom:calc(var(--bot) + 97px);max-width:92vw;font-size:13px;white-space:nowrap}
+#flash{top:24.5%;font-size:21px}
+
+#game.gallery #veil{background:linear-gradient(0deg,#112f36da,transparent 35%)}
+
+#keys{font-size:12px;gap:8px;flex-wrap:wrap;max-width:95vw;width:max-content;justify-content:center}
+}
+@media(max-height:510px){
+
+#mission{top:calc(var(--top) + 43px)}
+#hint{max-width:42vw;bottom:calc(var(--bot) + 3px);font-size:12px;padding:7px 11px}
+#dash.touch{right:calc(var(--m) + 75px)}
+#desc,#dstory{font-size:13px;line-height:1.45}#card{padding:13px 17px}#stats{margin:8px 0;padding:6px 0}#choices{margin-top:10px}#back{margin-top:10px}
+}
+#chapters{position:absolute;top:var(--top);left:var(--m);display:flex;gap:4px;z-index:4;padding:4px;background:#061e30a3;border:1px solid #fff4c855;border-radius:22px;backdrop-filter:blur(9px)}
+#chapters button{color:#fff6e2;padding:8px 16px;gap:8px;border-radius:24px;font:16px var(--serif);white-space:nowrap}
+#chapters i{font:italic 13px Georgia;color:#fedd84}
+#chapters .picked{background:linear-gradient(120deg,#fff4ce,#ffcf6f);color:#0c2730}
+#chapters .picked i{color:#774316}
+#chapters button:hover:not(.picked){background:#ffffff24}
+#game:not(.intro) #chapters,#game.gallery #chapters{display:none}
+.night #paint,.night #hint,.night .ico{background:#071c38c9}
+.night #veil{background:linear-gradient(180deg,#0813333b,transparent 22%,transparent 77%,#08132970)}
+.night.intro #veil{background:linear-gradient(90deg,#020e24ad,transparent 55%),linear-gradient(0deg,#041228a4,transparent 26%,transparent 85%,#07152d4a)}
+
+.night #intro{text-shadow:0 2px 12px #051729}
+.river h1{font-size:clamp(44px,5.05vw,95px);letter-spacing:.02em}
+.night #speed,.night #flash,.night #keys{text-shadow:0 2px 4px #061125,0 2px 12px #061125}
+#nightBadge{position:absolute;top:calc(var(--top) + 54px);left:var(--m);font-size:13px;display:flex;align-items:center;gap:8px;padding:6px 12px;background:#071c38b8;color:#ffebba;border-radius:9px}
+#nightBadge i{width:10px;height:10px;transform:rotate(45deg);border:1px solid #ffdb8e;margin-right:3px}
+#nightBadge i.lit{background:#ffe27c;box-shadow:0 0 9px #ffe59c}
+#choices{flex-wrap:wrap;gap:14px}
+#next{background:#ffd57b;color:#102836;border-radius:6px 13px 6px 13px;padding:12px 16px;font:600 16px var(--serif)}
+#card .plain{background:none;color:var(--paper);box-shadow:none;font:15px var(--serif);padding:9px}
+@media(max-width:880px){#chapters button{font-size:14px;gap:5px;padding:7px 10px}#chapters i{font-size:11px}#nightBadge{top:calc(var(--top) + 45px);font-size:11px}}
+@media(max-width:655px){#chapters{gap:0;left:12px;padding:3px}#chapters button{padding:7px 10px;font-size:13px}#chapters i{display:none}#intro .actions{gap:5px}
+#intro .sub{font-size:15px}#intro p{letter-spacing:.02em}}
+@media(orientation:portrait){
+#chapters{left:50%;transform:translateX(-50%);top:calc(var(--top) + 48px);width:max-content;max-width:99%}
+#chapters button{font-size:clamp(12px,3.36vw,16px);padding:7px clamp(8px,2.7vw,16px)}
+#game.intro #intro{top:max(18%,112px)}
+.night.intro #veil{background:linear-gradient(165deg,#020f28ac 5%,transparent 60%),linear-gradient(0deg,#041228ae,transparent 18%)}
+.river h1{font-size:clamp(29px,8.36vw,61px)}
+#nightBadge{font-size:11px;padding:6px 9px}
+}
+@media(max-height:540px){#game.intro #intro{top:49%}#chapters{top:10px}#chapters button{font-size:12px;padding:5px 10px}#intro .cap{display:none}.river h1{font-size:34px}#chapters i{display:none}#intro p{margin:10px 0}}
+@media(max-width:400px) and (max-height:700px) and (orientation:portrait){#intro .cap{display:none}#intro p{margin:10px 0}}

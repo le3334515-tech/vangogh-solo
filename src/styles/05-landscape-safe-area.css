@@ -1,0 +1,50 @@
+/* Keep the short landscape layout within the safe area without scaling the whole page. */
+@media(orientation:landscape) and (max-height:540px){
+ #game #story.journey{padding:max(5px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));overflow:auto;touch-action:pan-y}
+ #game #story .journeyPage{width:min(100%,990px);padding:clamp(8px,2.9dvh,15px) 1.8vw;line-height:1.27;font-size:clamp(12px,min(2.18vw,3.62dvh),16px)}
+ #game #story .journeyPage h2{font-size:1.48em;letter-spacing:.03em}
+ #game #story .journeyPage header span,#game #story .journeyPage footer,#game #story #journeyGrid .jStatus{font-size:1em}
+ #game #story .journeyPage footer{line-height:1.36;gap:1.2vw}
+ #game #story .journeyPage footer span{max-width:71%}
+ #game #story .journeyPage header{gap:1.3vw}
+ #game #story .journeySum{font-size:1.5em;white-space:nowrap}
+ #game #story .journeySum small{font-size:.74em}
+ #game #story #journeyGrid{gap:.6vw;margin:1.7dvh 0;padding:1.33dvh 0}
+ #game #story #journeyGrid button{gap:.15em;line-height:1.25;padding:2px 0 3px}
+ #game #story #journeyGrid img{height:clamp(43px,20.5dvh,100px);margin-bottom:.25em}
+ #game #story #journeyGrid strong{font-size:1.06em}
+ #game #story #revealGift,#game #story #leaveScores{font-size:1em;min-height:40px}
+ #game #museum #myJourney{left:max(1.8vw,env(safe-area-inset-left));font-size:clamp(12px,3.25dvh,16px);bottom:max(2dvh,env(safe-area-inset-bottom))}
+ #game #moment .skyTools button{min-height:40px}
+ #game #moment .skyTools #compareSky,#game #moment .skyTools .paperAssists button{touch-action:manipulation}
+ #game #moment .puzzleTitle span+span{font-size:1em}
+ #game #moment #artGuide:not([hidden]){color:#fff7e0;text-shadow:0 1px 3px #08131f,0 1px 7px #071629}
+ #game #folio #paper #resumeFind{min-height:42px;font-size:1.05em;padding:5px .8em;border-radius:1.5em;background:#18413f;color:#ffefc8;text-decoration:none;margin-top:4px}
+ #game #folio #shut{width:41px;height:41px}
+ #duetUI #pScene{font-size:clamp(13px,min(4.05dvh,2.2vw),17px);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ #duetUI #pScene small,#duetUI #pScene figcaption{font-size:.96em}
+ #duetUI #pScene article{grid-template-columns:1.04fr 1fr;gap:3.5%;width:93%;padding:10px 0}
+ #duetUI #pScene article h2{font-size:1.7em}
+ #duetUI #pScene .pairButtons{gap:.46em}
+ #duetUI #pScene .pairButtons button{min-height:42px;padding-inline:.46em}
+ #duetUI #pScene .pairButtons .psMain{padding-inline:.82em;font-size:1.06em}
+ #duetUI #pSheet{font-size:clamp(14px,min(2.38vw,3.91dvh),17px);width:min(90vw,38em);max-height:94dvh;padding:1em 1.65em}
+ #duetUI #pContent #pHeading{font-size:1.45em;margin:.16em 0 .27em}
+ #duetUI #pContent p{line-height:1.44;margin:.36em 0}
+ #duetUI #pContent small{font-size:max(.93em,13px);line-height:1.34}
+ #duetUI #pContent .pairButtons{margin-top:.68em}
+ #duetUI #pSheet #pClose{min-height:41px;min-width:41px;top:.25em;right:.4em}
+ #duetUI #chooseArt button{min-width:39px;min-height:40px}
+ #duetUI #chooseArt #pEnter{min-width:6.1em;font-size:clamp(13px,3.75dvh,17px)}
+ #duetUI #racePaper #pStop{min-height:38px;font-size:clamp(12px,3.4dvh,16px)}
+ .twoHands #duetUI #racePaper #pStop{top:max(117px,32%);left:max(10px,env(safe-area-inset-left));bottom:auto}
+ #duetUI #windLine{font-size:clamp(12px,3.5dvh,16px);background:#102e37dd}
+}
+@media(orientation:landscape) and (max-width:600px){
+ #game #story .journeyPage footer span{max-width:70%}
+ #game #story #journeyGrid{margin:4px 0;padding:4px 0}
+ #game #story #journeyGrid img{height:clamp(36px,calc(100dvh - 257px),73px)}
+ #duetUI #chooseArt{gap:.45em}
+ #duetUI #pScene .pairButtons button{padding-inline:.21em}
+ #duetUI #pScene .pairButtons .psMain{min-width:5.5em}
+}

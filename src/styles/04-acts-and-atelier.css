@@ -1,0 +1,1045 @@
+/* Keep the painting and the child clear between the two thumb zones. */
+html.mobile{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none;
+ --edge-l:max(16px,env(safe-area-inset-left));--edge-r:max(16px,env(safe-area-inset-right));
+ --edge-b:max(12px,env(safe-area-inset-bottom));--edge-t:max(9px,env(safe-area-inset-top))}
+.mobile #game,.mobile #motionPanel{-webkit-touch-callout:none}
+.mobile #game nav{right:var(--edge-r);top:var(--edge-t);gap:6px}
+.mobile #game nav .ico,.mobile #game.inMuseum nav button{height:40px;width:40px}
+.mobile #game.inMuseum nav{height:40px}
+.mobile #game.inMuseum nav #motionButton{width:auto;padding:0 13px;gap:6px;border-radius:22px;font:600 14px var(--serif)}
+#motionButton span{display:none}
+.mobile #game.inMuseum nav #motionButton span{display:inline}
+.mobile #game.inMuseum nav #journal{width:auto;height:40px;padding:0 11px;gap:5px}
+.mobile #game nav #motionButton.sensing{background:#18483f;color:#fff2b6;border-color:#e8c887}
+.mobile #game.inMuseum nav #motionButton.sensing{background:#1f5046;color:#fff9dd}
+.mobile #game.inMuseum .hallLogo{left:max(4vw,var(--edge-l));top:var(--edge-t);height:40px}
+.mobile #game.inMuseum #hallBottom{bottom:var(--edge-b)}
+.mobile #game.inMuseum #hallEnter{min-height:42px}
+.mobile #game.inMuseum #hallBottom :is(#goLeft,#goRight){width:42px}
+.mobile #game.inMuseum #memoryGate{top:var(--edge-t);height:40px;left:41%}
+.mobile #game:not(.intro) #paint{top:var(--edge-t);left:var(--edge-l);min-height:39px}
+.mobile #game #clue{left:var(--edge-l);top:calc(var(--edge-t) + 45px);font-size:13px;padding:5px 8px}
+.mobile #game #action{right:var(--edge-r);bottom:var(--edge-b);width:76px;height:76px;touch-action:none;background:#0d2939d9}
+.mobile #game #action.down{background:#ffdc7b;color:#183137}
+.mobile #game #dash.touch{left:var(--edge-l);right:auto;bottom:var(--edge-b);width:76px;height:76px;touch-action:none}
+.mobile #game #dashIcon{width:100%;height:100%;padding-bottom:17px}
+.mobile #game #dashIcon svg{width:29px;height:29px}
+.mobile #game #dashLabel{position:absolute;bottom:12px;text-shadow:none}
+.mobile #game #dash.ready #dashLabel{color:#173431}
+.mobile #game #speed,.mobile #game #paints,.mobile #game #mission,.mobile #game #nightBadge{display:none}
+.mobile #game #hint{bottom:calc(var(--edge-b) + 6px);padding:7px 14px;font-size:14px;line-height:1.5;max-width:calc(100vw - 182px - var(--edge-l) - var(--edge-r));text-align:center}
+.mobile #game #cut{right:var(--edge-r);bottom:var(--edge-b);font-size:14px;min-height:40px;padding:0 18px}
+.mobile #game #card,.mobile #game #edition,.mobile #game #folio{overscroll-behavior:contain;touch-action:pan-y}
+.mobile #game #card #choices{flex-wrap:wrap}
+.mobile #game #card #choices button{white-space:nowrap}
+.mobile #game #card #choices #pauseMotion{color:var(--ink-label);padding-inline:9px}
+.mobile #game #overlay.resting #stats{display:none}
+.mobile #game #overlay.resting #frontispiece{display:none}
+.mobile #game #overlay.resting #edition{width:min(575px,91vw);display:block;background:none;max-height:calc(100% - var(--edge-t) - var(--edge-b));overflow:auto}
+.mobile #game #overlay.resting #card{max-height:none;max-width:none;width:100%;overflow:visible;padding:20px 24px;text-align:center}
+.mobile #game #overlay.resting #card #chapter,.mobile #game #overlay.resting #card #choices{justify-content:center}
+.mobile #game #overlay.resting #card #heading{font-size:26px;margin:6px 0}
+.mobile #game #overlay.resting #card :is(#desc,#dstory){font-size:15px;line-height:1.55}
+.mobile #game #card #back{margin:4px 0 0}
+@media(orientation:landscape){
+ .mobile #game #track{top:calc(var(--edge-t) + 2px);width:min(26vw,365px)}
+ .mobile #game #flash{top:31%;font-size:clamp(18px,4.8vh,28px)}
+ .mobile #game #receipt{top:calc(var(--edge-t) + 45px);max-width:49vw;font-size:14px;padding:6px 12px}
+ .mobile #game #memoryGate{font-size:14px}
+ .mobile #game:not(.intro) nav{gap:5px}
+ .mobile #game.inMuseum nav{gap:5px}
+ .mobile #game #hallBottom .hallRow{gap:15px}
+}
+@media(orientation:landscape) and (max-width:1000px){
+ .mobile #game.inMuseum #journal em{display:none}
+ .mobile #game.inMuseum nav #journal{font-size:0;gap:0;width:40px;padding:0}
+ .mobile #game.inMuseum #memoryGate{left:38%}
+ .mobile #game.inMuseum #artTrack .wallText{font-size:clamp(13px,1.7vw,15px)}
+}
+@media(orientation:landscape) and (max-width:760px){
+ .mobile #game.inMuseum #memoryGate{left:50%;top:14%;height:36px;font-size:13px}
+ .mobile #game.inMuseum #missionText{background:#faf5e9dc;padding:3px 9px;letter-spacing:.03em}
+ .mobile #game.inMuseum #rescue{min-height:32px;height:32px}
+ .mobile #game #track{width:21vw;left:44%}
+ .mobile #game nav .ico,.mobile #game.inMuseum nav button{width:37px;height:37px}
+ .mobile #game #clue{font-size:12px}
+ .mobile #game #receipt{max-width:42vw}
+}
+@media(orientation:landscape) and (max-height:350px){
+ .mobile #game.inMuseum #memoryGate{top:14.5%;height:30px}
+ .mobile #game.inMuseum #missionText{display:none}
+ .mobile #game.inMuseum #hallBottom{bottom:max(5px,env(safe-area-inset-bottom))}
+ .mobile #game #overlay.resting #card{padding:12px 16px 7px}
+ .mobile #game #overlay.resting #card #dstory{display:none}
+ .mobile #game #overlay.resting #card #choices{margin-top:5px}
+ .mobile #game #artTrack .wallText{font-size:12px}
+ .mobile #game #hint{font-size:13px}
+}
+@media(orientation:landscape) and (max-width:630px){
+ .mobile #game:not(.intro) #music{display:none}
+ .mobile #game #track{left:47%;width:19vw}
+ .mobile #game #receipt{left:58%;max-width:50vw}
+ .mobile #game #paint small:first-of-type{display:none}
+}
+@media(orientation:portrait){
+ .mobile #game.inMuseum #memoryGate{top:max(13vh,calc(var(--edge-t) + 55px));left:50%;font-size:14px}
+ .mobile #game.inMuseum #galleryHelp{font-size:12px;letter-spacing:0}
+ .mobile #game #hint{max-width:90vw;bottom:calc(var(--edge-b) + 88px)}
+ .mobile #game #track{top:calc(var(--edge-t) + 88px)}
+ .mobile #game #clue{max-width:88vw}
+ .mobile #game #receipt{top:calc(var(--edge-t) + 125px)}
+ .mobile #game #overlay.resting #card #choices{gap:2px}
+ .mobile #game #overlay.resting #card #choices button{padding:8px;font-size:14px}
+}
+@media(orientation:portrait) and (max-width:700px){
+ .mobile #game.inMuseum nav #journal{padding:0;width:36px;font-size:0;gap:0}
+ .mobile #game.inMuseum nav #journal em,.mobile #game.inMuseum .hallLogo em{display:none}
+ .mobile #game.inMuseum nav #motionButton{position:fixed;top:calc(var(--edge-t) + 53px);right:50%;transform:translateX(50%);height:38px;padding-inline:16px}
+ .mobile #game.inMuseum #memoryGate{top:calc(var(--edge-t) + 100px)}
+ .mobile #game nav .ico,.mobile #game.inMuseum nav button{width:36px;height:36px}
+ .mobile #game.inMuseum .hallLogo b{font-size:20px}
+ .mobile #game nav{gap:4px}
+ .mobile #game:not(.intro) #music{display:none}
+}
+@media(orientation:portrait) and (max-height:650px){
+ .mobile #game.inMuseum #missionText{display:none}
+ .mobile #game.inMuseum #memoryGate{top:calc(var(--edge-t) + 94px)}
+}
+
+/* The calibration card is outside the game, so the preview never triggers a jump. */
+#motionPanel{padding:0;width:min(640px,calc(100vw - var(--edge-l) - var(--edge-r)));border:1px solid #f3e2c2;
+ border-radius:5px;max-width:none;max-height:calc(100% - var(--edge-t) - var(--edge-b));margin:auto;overflow:auto;
+ color:#392e26;background:var(--texture),#fcf5e5;font:16px/1.55 'Microsoft YaHei','PingFang SC',sans-serif;
+ box-shadow:0 24px 70px #170e094d;touch-action:pan-y;overscroll-behavior:contain}
+#motionPanel[open]{display:grid;grid-template-columns:38% 1fr}
+#motionPanel::backdrop{background:#161b20a6}
+#motionPanel button{min-height:44px;font-size:15px}
+#motionPanel button:focus-visible{outline:2px solid #98522d;outline-offset:1px}
+#motionClose{position:absolute;right:4px;top:4px;width:44px;z-index:1}
+#motionDemo{background:var(--texture),#eee0c7;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;min-height:210px}
+#motionPhone{width:128px;height:68px;position:relative;background:#382a21;padding:4px;border-radius:10px;box-shadow:0 6px 14px #3a211c33}
+#motionPhone img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 35%;border-radius:6px}
+#motionPhone:after{content:'';position:absolute;width:3px;height:17px;right:5px;top:38%;border-radius:4px;background:#382a21}
+#motionGauge{height:2px;width:150px;margin-top:16px;display:grid;place-items:center;background:linear-gradient(to right,#ae8c59,#7b5932,#ae8c59);position:relative}
+#motionGauge:before{content:'';width:1px;height:14px;position:absolute;top:-6px;background:#876135}
+#motionGauge i{background:#9c4227;width:12px;height:12px;position:absolute;top:-5px;box-shadow:0 0 0 2px #eee0c7;border-radius:100%}
+#motionReading{font-size:14px;color:#704729;letter-spacing:.06em}
+#motionPanel section{padding:24px 24px 22px}
+#motionTitle{font:600 26px/1.2 var(--serif);letter-spacing:.09em;margin:0 0 12px}
+#motionStatus{min-height:3.1em}
+#motionOptions,#motionActions{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:14px}
+#motionScale{display:flex;flex:1;border:1px solid #b5a281;border-radius:4px}
+#motionScale button{flex:1;min-height:38px}
+#motionScale button[aria-pressed=true]{color:#fffbef;background:#725037}
+#motionActions{flex-wrap:wrap;gap:5px}
+#motionActions button{white-space:nowrap;flex:1;padding:0 7px;border-radius:3px}
+#motionConfirm{background:#18483f;color:#fff9e5;font-weight:bold}
+#motionConfirm:disabled{background:#635d50}
+#motionCenter{border:1px solid #b5a281}
+#motionOff{color:#854029}
+@media(max-height:345px) and (orientation:landscape),(max-width:625px){
+ #motionPanel section{padding:16px 15px}
+ #motionPanel #motionTitle{margin:0 0 8px;font-size:23px}
+ #motionActions,#motionOptions{margin-top:10px}
+ #motionStatus{font-size:15px}
+ #motionActions button{padding:0 4px;font-size:14px}
+}
+@media(orientation:portrait){
+ #motionPanel[open]{width:min(390px,92vw);grid-template-columns:100%}
+ #motionPanel section{padding:20px}
+ #motionDemo{min-height:180px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #motionPanel:is([data-mode=off],[data-mode=portrait]) #motionPhone{animation:balance 3.4s ease-in-out infinite}
+ @keyframes balance{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(13deg)}}
+}
+
+/* Only the painting, the thing the child brought back, and a short line. */
+#game.insideArt nav,#game.insideArt #museum,#game.insideArt #grain,#game.insideArt #veil{visibility:hidden}
+#moment{
+ --warm:#fff6dc;--gleam:#ffefb4;
+ --bottom:max(3.4vh,env(safe-area-inset-bottom,0px));--side:max(4vw,env(safe-area-inset-left),env(safe-area-inset-right));
+ /* A zoomed canvas extends beyond the phone. Never let focus or scroll
+    anchoring pan the entire scene when a prop moves or a chapter changes. */
+ position:absolute;inset:0;z-index:9;isolation:isolate;overflow:hidden;overflow:clip;overflow-anchor:none;outline:none;
+ color:var(--warm);background:#111a27;touch-action:none;font-family:var(--serif)
+}
+#moment *{touch-action:none}
+#moment svg{width:100%;height:auto;display:block;overflow:visible;stroke:none;fill:none}
+#moment button{border:none;background:none;padding:0;min-height:42px;color:inherit}
+#moment button:focus-visible{outline:2px solid #ffefc7;outline-offset:3px}
+#moment button:active{transform:none}
+#artWorld,.echoSky,#artProps,.artLight,#artWorld>img,.nightCuts,.airLines{position:absolute;pointer-events:none}
+#artWorld>img,.nightCuts,.airLines,#artProps,.artLight,.echoSky{inset:0;width:100%;height:100%}
+#artWorld>img{object-fit:fill}
+.echoSky{object-fit:cover;filter:blur(24px) brightness(.46);transform:scale(1.13)}
+.tallSky #artWorld{mask-image:linear-gradient(transparent,#000 7%,#000 83%,transparent)}
+.wideSky #artWorld{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+#moment #artProps{pointer-events:auto;overflow:hidden;overflow:clip}
+#moment .artLight{background:linear-gradient(180deg,#08142387,transparent 34%,transparent 52%,#050b1dcf 100%),radial-gradient(ellipse,#07112700 35%,#060f2250)}
+#moment #artBook,#moment #artExit{position:absolute;top:max(2vh,env(safe-area-inset-top));gap:.55em;font:500 clamp(15px,1.3vw,22px) var(--serif);color:#fffbed;letter-spacing:.06em;text-shadow:0 1px 5px #141313,0 1px 12px #060913;z-index:2}
+#artBook{right:var(--side);transform-origin:right top}#artExit{left:var(--side)}
+#moment :is(#artBook,#artExit) svg{stroke:currentColor;stroke-width:1.65;width:1.3em;filter:drop-shadow(0 1px 3px #06111b)}
+#moment #artExit svg{width:1.65em}
+#artGuide,#artWords,#artActions{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
+#artGuide{bottom:var(--bottom);font:400 clamp(15px,min(1.48vw,2.6vh),26px)/1.55 var(--serif);letter-spacing:.09em;padding:7px var(--side);text-shadow:0 1px 3px #08131f,0 2px 10px #000}
+#artWords{top:23%;translate:0 -50%;font:normal clamp(25px,min(3vw,5.2vh),60px)/1.7 var(--serif);letter-spacing:.07em;text-shadow:0 2px 6px #071124b0,0 0 22px #0d142de3;white-space:pre-line;text-wrap:balance;padding:0 6%;margin:auto}
+#artActions{bottom:var(--bottom);display:flex;align-items:center;justify-content:center;gap:clamp(22px,4vw,72px);flex-wrap:wrap;row-gap:0;padding:0 var(--side)}
+#artActions button{pointer-events:auto;font:normal clamp(16px,1.48vw,26px) var(--serif);letter-spacing:.075em;text-shadow:0 1px 4px #071228,0 1px 10px #040b1a}
+#artActions #artNext{font-size:clamp(19px,1.85vw,33px);position:relative}
+#artNext:after{content:'→';padding-left:.48em;font:normal .95em Georgia,serif}
+#moment button:is(#artNext,#artExit,#artBook,#artWalk,#artReturn,#artAgain):hover{color:white;text-decoration:underline;text-underline-offset:6px}
+#moment .artObject,.seed,.wake{position:absolute;transform:translate(-50%,-50%);transform-origin:center}
+#moment .artObject{display:block;min-height:0;cursor:grab;outline-offset:2px;transition:translate .25s ease}
+#moment .artObject:active{transform:translate(-50%,-50%)}
+#moment .artObject.held{cursor:grabbing;z-index:4;transition:none!important}
+#moment .artObject.held svg{filter:drop-shadow(0 10px 9px #16101680)}
+#moment .artObject:disabled{pointer-events:none;cursor:auto}
+#moment .touchRing{width:clamp(58px,9vmin,108px);aspect-ratio:1;display:grid;grid-template:100% / 100%;place-items:center;cursor:pointer}
+.touchRing i{display:grid;grid-template:100% / 100%;place-items:center;width:55%;height:55%;border-radius:50%;border:1px solid #fff8cc;box-shadow:0 1px 19px #ffdc91,inset 0 0 11px #ffe79d75;background:#ffe7a626;position:relative}
+.touchRing i:after{content:'';width:24%;aspect-ratio:1;border-radius:50%;background:#fffde5;box-shadow:0 0 9px #fff8cb}
+.touchRing i:before{position:absolute;content:'';inset:0;border:1px solid #fff7cd;border-radius:50%;animation:chairPulse 2.45s ease-out infinite}
+@keyframes chairPulse{0%{transform:scale(.6);opacity:0}25%{opacity:1}97%,100%{transform:scale(1.85);opacity:0}}
+/* Wheat */
+#moment.wheatScene .artLight{background:linear-gradient(#0d23356e,transparent 20%,transparent 70%,#1a1527bd),radial-gradient(ellipse at 46% 42%,#fff7dd53,transparent 66%)}
+.wheatScene #artWords{top:25%;color:#142f52;text-shadow:0 1px 2px #fff9e6,0 0 14px #fffcde,0 0 33px #fff6cc;font-weight:600;rotate:-3deg}
+.wheatScene #artProps{cursor:crosshair}
+#moment .airLines svg,#moment .nightCuts svg{height:100%}
+.airLines path{stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.airTrail{stroke:#fffae6;stroke-width:2.5;stroke-dasharray:3 10;filter:drop-shadow(0 1px 2px #173052)}
+.airUnder{stroke:#efeddaaf;stroke-width:7}
+.airBlue{stroke:#1e5298;stroke-width:5}
+.airSheen{stroke:#75b5e7;stroke-width:1.3;stroke-dasharray:20 2 5 6;transform:translateY(-1px)}
+#moment .pencil{width:clamp(100px,18vmin,246px);transform:translate(-2%,-50%) rotate(-43deg);transform-origin:2% 50%;filter:drop-shadow(1px 5px 5px #10172b68)}
+#moment .pencil:active{transform:translate(-2%,-50%) rotate(-43deg)}
+.wheatScene.settled .pencil{opacity:0;transition:opacity .45s .78s!important}
+#moment .drawing .airTrail{opacity:.34}
+.seed{width:clamp(12px,2.5vmin,24px);height:clamp(5px,.85vmin,11px);opacity:0;background:#fff0a6;box-shadow:0 0 8px #ffd572;border-radius:90% 0 90% 0}
+/* Rhone */
+.riverScene #artWords{top:24%;max-width:100%}
+#moment .mail{aspect-ratio:1.45;transition:left .6s,top .6s,translate .24s}
+.mail .letters,.mail .littleBoat,.mail .letters svg{display:block;position:absolute;inset:0}
+.mail .letters{transform:rotate(-8deg);transition:transform .6s ease,opacity .3s .2s;filter:drop-shadow(0 6px 10px #0513299c)}
+.mail .letters svg:nth-child(2){transform:rotate(8deg)}
+.mail .letters svg:nth-child(3){transform:rotate(16deg)}
+.mail .littleBoat{transform:scale(.08,.13);opacity:0;transition:transform .44s .25s,opacity .28s .27s}
+.mail.folded .letters{transform:rotate(2deg) scale(.7,.08);opacity:0}
+.mail.folded .littleBoat{transform:none;opacity:1}
+.mail .littleBoat:after,.wake{content:'';position:absolute;border-radius:50%;border-bottom:2px solid #fff4beaa;border-top:1px solid #fff6cc60;box-shadow:0 4px 5px #ffe66e31}
+.littleBoat:after{top:50%;height:28%;width:120%;left:-10%;z-index:-1}
+#moment .mail.away{transition:left 1.68s cubic-bezier(.22,.56,.36,.98),top 1.64s ease-out,width 1.72s ease-out}
+.wake{width:10vmin;height:1.9vmin;opacity:0}
+.wake.arrived{animation:boatRipple 1.95s 1.19s ease-out 2}
+@keyframes boatRipple{0%{opacity:0;scale:.7}22%{opacity:1}100%{opacity:0;scale:2.65}}
+/* 阿尔勒的卧室 */
+#moment.roomScene .artLight{background:radial-gradient(ellipse 80% 97% at 11% 55%,transparent 10%,#1218284a 40%,#0c14249c 90%),linear-gradient(0deg,#0c141fba,transparent 27%),linear-gradient(90deg,transparent 15%,#141d3055 52%,#0d1b3370)}
+.roomScene #artWords{left:30%;right:4%;text-align:left;top:39%;rotate:-3deg;padding:0 4%;width:max-content;max-width:66%;text-indent:-1em}
+#moment .strawHat{filter:drop-shadow(0 1.1vmin .87vmin #170d1691);transition:translate .22s;z-index:1}
+.strawHat svg{transform:rotate(-13deg);transition:transform .57s}
+#moment .strawHat.rested{transition:left .55s cubic-bezier(.24,.6,.4,1),top .55s ease,width .5s}
+.strawHat.rested svg{transform:rotate(6deg)}
+/* A loose, unframed paper puzzle on a dark work surface. */
+#moment.skyScene.assembling{background:radial-gradient(ellipse at 43% 30%,#2c3c54,#172338 62%,#0b1425)}
+.assembling :is(.echoSky,#artWorld,.artLight,#artWords){opacity:0;visibility:hidden}
+.skyScene :is(#artWorld,.artLight,.echoSky){transition:opacity .85s ease}
+.assembling #artProps:before{content:'';position:absolute;inset:0;background:var(--texture);opacity:.115;pointer-events:none}
+#moment.skyScene.settled .artLight{background:linear-gradient(180deg,#0813235e,transparent 20%,transparent 47%,#080e229e 78%,#080f22d9)}
+.skyScene #artWords{top:70%;rotate:-2deg}
+.tornTable{position:absolute;inset:0;touch-action:none}
+.paperGroup{position:absolute;top:0;left:0;width:0;height:0;transform-origin:0 0;pointer-events:none;transition:transform .36s cubic-bezier(.2,.75,.24,1),filter .18s;filter:drop-shadow(0 5px 5px #0208179d)}
+.paperGroup.immediate,.paperGroup.dragging{transition:none}
+.paperGroup:not(.dragging,.chosenScrap,.closeScrap) .scrap:only-child{rotate:var(--tilt)}
+.scrap{transition:rotate .2s}
+#moment .scrap{position:absolute;display:block;pointer-events:auto;cursor:grab;border:none;min-height:0;outline:0}
+#moment .scrap canvas{display:block;pointer-events:none}
+.paperGroup:has(:focus-visible),.paperGroup.chosenScrap,.paperGroup.closeScrap{filter:drop-shadow(0 0 2px #fff8d0) drop-shadow(0 0 7px #ffe8a6) brightness(1.18)}
+.paperGroup.dragging{filter:drop-shadow(0 14px 11px #020817b0) brightness(1.14)}
+.paperGroup.dragging .scrap{cursor:grabbing}
+.paperGroup.whole{filter:none;transition-duration:.85s}
+#moment .paperGroup.whole button{pointer-events:none}
+.skyTools{position:absolute;bottom:var(--bottom);left:var(--side);right:var(--side);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+#moment .skyTools button{font:clamp(15px,1.35vw,22px) var(--serif);letter-spacing:.06em;color:#f6e8cf;pointer-events:auto}
+#moment .skyTools button:hover{text-decoration:underline;text-underline-offset:6px}
+#moment.assembling #artGuide{left:20%;right:20%;padding-inline:0;bottom:calc(var(--bottom) + 2px);font-size:clamp(13px,1.2vw,20px);color:#d1d7df}
+.skyReference{position:absolute;width:100%;height:calc(100% - 120px);top:55px;left:0;object-fit:contain}
+@media(max-aspect-ratio:4/5){
+ .skyScene:not(.miss) #artWords{top:15%;font-size:clamp(19px,5.5vw,32px)}
+}
+@media(max-width:680px) and (orientation:portrait){
+ #moment.assembling #artGuide{left:3%;right:3%;bottom:calc(var(--bottom) + 52px);letter-spacing:.02em}
+ #moment .skyTools{justify-content:space-around}
+}
+@media(max-width:660px) and (orientation:landscape){
+ #moment.assembling #artGuide{letter-spacing:0;font-size:12px}
+ #moment .skyTools button{font-size:13px}
+}
+#moment.miss .artLight{background:#101a30a3}
+#moment.miss #artWords{inset:40% 0 auto;width:auto;max-width:none;rotate:0;color:#fff8e4;text-align:center;text-indent:0;text-shadow:0 1px 12px #020e29}
+.miss #artGuide{bottom:auto;top:50%;font-size:clamp(16px,min(2.1vw,3.8vh),32px)}
+#response .runRecord{font:14px/1.8 var(--serif);color:#744031;padding-bottom:4px}
+#response .note small{display:block;font:12px/1.5 var(--serif);opacity:.85}
+/* The brief exchange at the door is entirely typographic. */
+#story.quiet{align-items:center;justify-content:center;background:#171f30;color:#fff7ed;padding:5vh 6vw}
+#story.quiet .voices{margin:auto;text-align:center;width:100%}
+#story.quiet h2{font:400 clamp(25px,min(3vw,6.6vh),60px)/1.75 var(--book);letter-spacing:.075em;white-space:pre-line;text-wrap:balance;margin:0 auto clamp(26px,9vh,120px)}
+.voices>div{display:grid;justify-items:center;gap:1.7vh}
+#story.quiet button{font:400 clamp(19px,min(2vw,5vh),36px)/1.5 var(--serif);letter-spacing:.06em;padding:6px;color:#ebc2a4;min-height:44px}
+#story.quiet button:focus{outline:none}
+#story.quiet button:is(:hover,:focus-visible){color:#ffe9d3;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+#story.quiet button:active{transform:none}
+@media(max-aspect-ratio:1/1){
+ #artWords{font-size:clamp(21px,5.8vw,44px);line-height:1.8;letter-spacing:.035em}
+ .roomScene #artWords{top:32%;left:29%;right:3%;max-width:68%;padding:0 2.6%;font-size:clamp(20px,5.6vw,43px)}
+ .riverScene #artWords,.wheatScene #artWords{top:28%;max-width:92%}
+ .skyScene #artWords{top:71%}
+ #artActions{gap:5.1vw;row-gap:0}
+ #artActions button{letter-spacing:.025em}
+ #artGuide{letter-spacing:.045em}
+ #story.quiet h2{font-size:clamp(23px,5.9vw,42px);letter-spacing:.045em}
+ #story.quiet button{font-size:clamp(18px,4.8vw,32px)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #moment{--bottom:max(1vh,env(safe-area-inset-bottom));--side:max(3.5vw,env(safe-area-inset-right),env(safe-area-inset-left))}
+ #moment #artBook,#moment #artExit{top:env(safe-area-inset-top);font-size:14px}
+ #artWords{font-size:clamp(19px,5.9vh,30px)}
+ #artGuide{font-size:15px}
+ #moment .touchRing{width:48px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #moment{animation:inkArrive .62s ease-out both}
+ #artActions,.voices{animation:inkArrive .68s ease-out both}
+ .voices h2{animation:inkArrive .87s ease-out both}
+ .mail.folded:not(.away) .littleBoat svg{animation:bobBoat 2.9s ease-in-out infinite}
+ @keyframes inkArrive{from{opacity:0}to{opacity:1}}
+ @keyframes bobBoat{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-3%)}}
+}
+@media(prefers-reduced-motion:reduce){
+ #moment *,#moment *:before,#moment *:after,#story .voices *{animation:none!important;transition:none!important}
+}
+
+#game.inMuseum #museum[data-lean=left] #goLeft,
+#game.inMuseum #museum[data-lean=right] #goRight{background:#18483f;color:#fff5c8;border-color:#ecc88d}
+#moment{max-height:100dvh}
+#moment #artWords{font-family:'Kaiti SC',STKaiti,KaiTi,'Noto Serif SC','Songti SC',serif}
+#moment #artWords:not(:empty){pointer-events:none}
+#moment #artActions button{min-height:44px}
+#moment #artNext:after{display:none}
+#moment #artNext{color:#fff1bd;font-weight:600}
+#moment #artActions{gap:clamp(18px,4vw,56px);row-gap:1px}
+#moment #artNext:before{content:'';position:absolute;bottom:4px;height:1px;left:12%;right:12%;background:currentColor;opacity:.65}
+#moment #artGuide{max-width:100%;text-wrap:balance}
+#moment:not(.assembling) .artLight{pointer-events:none}
+#moment .pencil{min-height:30px}
+#moment.wheatScene.settled .pencil{opacity:0}
+#moment .airLines{mask-image:linear-gradient(transparent 1%,black 12%,black 84%,transparent 99%)}
+#moment.assembling .echoSky{visibility:visible;opacity:.35;filter:blur(6px) brightness(.65)}
+#moment.settled .airLines svg{filter:url(#bristles)}
+#moment .airUnder{stroke:#ffedb180;stroke-width:6}
+#moment .airBlue{stroke:#174e8f;stroke-width:3.6}
+#moment .airSheen{stroke:#72bcea;stroke-width:1.15;stroke-dasharray:52 4 9 8 41 21}
+#moment:is(.wheatScene,.skyScene,.riverScene) #artWords,#moment.miss #artWords{width:fit-content;max-width:87%;padding-inline:2vw}
+#moment.miss #artWords{rotate:0deg}
+#moment .artLight{pointer-events:none}
+#moment.wheatScene:not(.miss) .artLight{background:linear-gradient(#08192e73,transparent 23%,transparent 71%,#17152ace),radial-gradient(ellipse 41% 23% at 48% 24%,#fff8df70,transparent)}
+#moment .artObject.pencil{height:auto}
+#moment.skyScene:not(.assembling) #artWorld{mask-image:none}
+#moment.skyScene:not(.assembling) .echoSky{filter:blur(15px) brightness(.49)}
+#moment.skyScene.settled #artWords{text-shadow:0 1px 3px #0e1727,0 0 18px #081124,0 0 24px #162d46}
+#game:has(#overlay.resting:not([hidden])) nav{visibility:hidden}
+@media(orientation:landscape) and (max-height:600px){
+ #game #folio:not(.mending){padding:max(7px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));max-height:100dvh}
+ #game #folio:not(.mending) article{display:grid;grid-template-columns:33% 1fr;grid-template-rows:minmax(0,1fr);min-height:0;height:100%;width:min(100%,960px);overflow:hidden}
+ #game #folio #plate{height:100%;flex-flow:column nowrap;align-items:center;justify-content:center;padding:13px 11px;gap:7px;min-height:0;border-right:1px solid #95693550}
+ #game #plate :is(.overline,#swatches,#plateName em){display:none}
+ #game #plate #print{height:auto;min-height:0;width:auto;max-width:95%;max-height:56dvh;object-fit:contain;padding:4px}
+ #game #plate #plateName{max-width:none}
+ #game #plate #plateName strong{font-size:16px;line-height:1.25}
+ #game #plate #paste{padding:5px 8px;font-size:14px;min-height:34px;flex:none}
+ #game #folio #paper{height:100%;min-height:0;justify-content:flex-start;gap:7px;overflow-y:auto;overscroll-behavior:contain;padding:16px 24px 20px 19px;touch-action:pan-y}
+ #game #paper>*{flex-shrink:0}
+ #game #paper h2{font-size:23px}
+ #game #paper #passage p{font-size:16px;line-height:1.5}
+ #game #paper #response{font-size:14px}
+ #game #folio #shut{top:9px;right:10px;width:38px;height:38px}
+}
+#moment.assembling .skyTools button{padding-inline:4px}
+#moment:not(.miss).roomScene #artWords{line-height:1.65}
+#game #overlay.resting{background:linear-gradient(115deg,#061321d9,#06162495);color:#fff6df;overflow:auto;max-height:100dvh;align-items:flex-start;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#game #overlay.resting #edition{display:block;width:min(100%,680px);max-height:none;overflow:visible;background:none;box-shadow:none;margin:auto}
+#game #overlay.resting #edition #card{max-height:none;width:100%;max-width:none;overflow:visible;border:none;background:none;box-shadow:none;text-shadow:0 2px 7px #152334;padding:0;color:inherit;text-align:center;--ink-label:#f6d984;--ink-main:#fffaee;--ink-sub:#ffebc6;--action-ink:#132c39;--action-bg:#ffe8ad}
+#game #overlay.resting #edition :is(#frontispiece,#stats,#finds,#perks){display:none}
+#game #overlay.resting #edition #card #chapter{justify-content:center;font-size:14px;color:#ffdf9b}
+#game #overlay.resting #edition #card #heading{font:600 clamp(22px,6.8dvh,38px)/1.3 var(--serif);margin:1.4dvh auto}
+#game #overlay.resting #edition #card :is(#desc,#dstory,#dstory:not(:empty)){font:normal clamp(15px,4dvh,19px)/1.65 var(--serif);margin:2px auto;color:#fff7e2;display:block}
+#game #overlay.resting #edition #card #choices{justify-content:center;margin-top:3dvh;gap:clamp(6px,1.5vw,24px)}
+#game #overlay.resting #edition #card #choices button,#game #overlay.resting #edition #card #back{padding:6px 12px;margin:0;font-size:16px;min-height:42px;font-family:var(--serif);text-decoration:none}
+#game #overlay.resting #edition #card #back{margin-top:1.5dvh;color:#fff4cd}
+#game #overlay.resting #edition #card #resume{font-weight:600;border-radius:2px}
+#game #overlay.resting #edition #card #again{color:#fff}
+#game #overlay.resting #edition #card #pauseMotion{color:#ffeabb}
+@media(orientation:landscape) and (max-height:540px){
+ #moment{--bottom:max(5px,env(safe-area-inset-bottom));--side:max(4vw,env(safe-area-inset-left),env(safe-area-inset-right))}
+ #moment #artActions button{font-size:clamp(15px,2.1vw,19px);letter-spacing:.04em}
+ #moment #artActions #artNext{font-size:clamp(17px,2.4vw,22px)}
+ #moment #artWords{font-size:clamp(21px,6.7dvh,35px);line-height:1.5}
+ #moment.skyScene:not(.miss) #artWords{top:64%}
+ #moment #artBook,#moment #artExit{min-height:42px;font-size:15px}
+ #moment.assembling #artGuide{left:calc(var(--side) + 71px);right:calc(var(--side) + 71px);padding:3px 5px;line-height:1.4;height:42px;display:grid;align-content:center;text-wrap:balance;font-size:14px;letter-spacing:.03em}
+ #moment #artGuide{font-size:15px}
+ #moment.assembling .skyReference{top:46px;height:calc(100% - 96px - var(--bottom))}
+ #moment #artWorld,#moment .echoSky{user-select:none;-webkit-user-drag:none}
+ #game #overlay.resting #edition #card :is(#desc,#dstory,#dstory:not(:empty)){font-size:16px;line-height:1.5}
+ #game #overlay.resting #edition #card #choices{margin-top:2.1dvh}
+}
+@media(orientation:landscape) and (max-height:315px){
+ #game #overlay.resting #edition #card #heading{margin:2px auto}
+ #game #overlay.resting #edition #card #choices{margin-top:5px}
+ #game #overlay.resting #edition #card :is(#desc,#dstory,#dstory:not(:empty)){font-size:14px;line-height:1.32;white-space:normal}
+ #game #overlay.resting #edition #card #choices button,#game #overlay.resting #edition #card #back{font-size:15px;min-height:38px;margin:0}
+ #moment #artActions{gap:18px}
+ #moment #artWords{font-size:20px}
+ #moment .pencil{width:78px}
+ #moment.assembling #artGuide{font-size:13px}
+ #game #story.quiet h2{font-size:22px;line-height:1.4;margin-bottom:12px}
+ #game #story.quiet button{font-size:17px;min-height:38px;padding:3px 8px}
+}
+@media(orientation:landscape){
+ #game #story[open]{height:100dvh;padding:max(6px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+ /* Keep all puzzle actions next to the painting instead of below it. */
+ #game #folio.mending{padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+ #game #folio #repair{
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);width:min(100%,970px);
+  gap:clamp(4px,2dvh,15px) 3vw;align-items:center;justify-items:center
+ }
+ #game #repair .overline{display:none}
+ #game #repair :is(#mosaic,img){grid-area:1/1/5/2;width:min(100%,101dvh);max-height:78dvh;object-fit:contain;margin:0}
+ #game #repair :is(h2,#tip,#tools,#leaveRepair){grid-column:2;margin:0}
+ #game #repair h2{font-size:clamp(19px,5.6dvh,32px)}
+ #game #repair #tip{font-size:clamp(14px,4.3dvh,18px)}
+ #game #repair #tools{gap:4px;flex-wrap:wrap}
+ #game #repair :is(#tools button,#leaveRepair){min-height:38px;padding:4px 9px;font-size:14px}
+}
+
+@media(orientation:landscape) and (max-height:340px){
+ #game #repair #tools button{font-size:13px;padding-inline:6px}
+}
+
+/* The prologue uses the same museum, painting and child as the playable gallery. */
+
+
+
+#game #story.prologue{--serif:ChildHand,"Kaiti SC",KaiTi,"PingFang SC","Microsoft YaHei",sans-serif;font-synthesis:none}
+#readOpening{position:absolute;z-index:3;top:var(--edge-t,3.3vh);left:max(4vw,env(safe-area-inset-left));height:clamp(40px,5.6vh,60px);gap:7px;font:600 clamp(15px,1.23vw,23px) var(--serif);letter-spacing:.1em;color:#392817;text-shadow:0 0 6px #fff9ea}
+#readOpening svg{width:1.37em;stroke:currentColor;fill:#fffbe3a0;stroke-width:1.5;stroke-linejoin:round}
+#readOpening:hover{text-decoration:underline;text-underline-offset:.23em}
+/* The live WebGL view sits between the empty gallery and a transparent dialog.
+   Keep the same scale for the spotlight, the frame, and the child. */
+#game.openingNight :is(#hallBottom,#footShade,#readOpening,#memoryGate,#artTrack,nav){visibility:hidden}
+#game.openingNight #museumWall{width:100%!important;transform:none!important}
+#game.openingNight #architecture{object-fit:cover;filter:saturate(.82) brightness(.86)}
+@media(min-aspect-ratio:16/9){#game.openingNight #architecture{object-fit:fill}}
+#arrivalSet{position:absolute;inset:0;pointer-events:none;isolation:isolate;--unit:23vh;
+ background:radial-gradient(ellipse 61% 92% at 49% 40%,#fff2bb1f 23%,#3021222b 60%,#06162cb5 100%),linear-gradient(180deg,#0a1a2b42,transparent 36%,transparent 81%,#0c152989)}
+#nightDoor{position:absolute;width:min(78vw,62dvh);left:50%;top:38%;translate:-50% -50%;padding:clamp(6px,1.65vmin,22px);
+ background:linear-gradient(138deg,#755438,#f6dd92 27%,#845633 62%,#e7bb6b 78%,#8c6f41);
+ box-shadow:0 2px 3px #21160cd1,0 1.17vh 2.7vh #3318078c,0 0 0 2px #664220,0 0 7vmin #ffecabb3}
+#nightDoor:before,#nightDoor:after{content:'';position:absolute;inset:.34vmin;border:1px solid #73451f;box-shadow:inset 0 0 0 1px #f8d788a8}
+#nightDoor:after{inset:.83vmin;border-color:#50361e;box-shadow:0 0 .5vmin #5c3b11b5}
+#nightDoor img{display:block;width:100%;outline:2px solid #493315;filter:saturate(1.12) brightness(1.12)}
+.visitorShade{position:absolute;left:calc(50% - .45 * var(--unit));top:81.2%;translate:-50% -50%;width:calc(1.7 * var(--unit));height:calc(var(--unit) * .31);background:radial-gradient(ellipse,#251307ae,transparent 62%);mix-blend-mode:multiply}
+#story.prologue::backdrop{background:transparent}
+#game #story.prologue[open]{display:block;overflow:hidden;padding:0;outline:0;color:#fff5db;background:transparent;font-family:var(--serif);isolation:isolate}
+#story.prologue #reachPaper{
+ position:absolute;left:50%;translate:-50% 0;text-align:center;width:max-content;max-width:88%;margin:0;text-shadow:0 1px 5px #10212f,0 1px 14px #07182c;pointer-events:none;transition:opacity .36s}
+#story.prologue #reachPaper{opacity:0;bottom:max(.7dvh,env(safe-area-inset-bottom));font:600 clamp(17px,4.12dvh,33px)/1.4 var(--serif);letter-spacing:.15em;padding:0 1.4em;min-height:clamp(39px,9.2dvh,68px);color:#ffedb5}
+#reachPaper:before,#reachPaper:after{content:'';width:3em;height:1px;background:linear-gradient(90deg,transparent,currentColor);margin:0 .8em}
+#reachPaper:after{rotate:180deg}
+#story.prologue #pickLetter{position:absolute;left:var(--drop-x);top:var(--drop-y);translate:-50% -50%;width:max(84px,calc(var(--pick-size)*1.19));height:max(51px,calc(var(--pick-size)*.61));padding:0;opacity:0;pointer-events:none}
+#pickLetter span{width:98%;height:59%;border-radius:50%;box-shadow:0 0 14px #ffe193, inset 0 0 10px #ffe6a2a6;border:1px solid #fff1af;rotate:-3deg}
+#pickLetter span:after{content:'';position:absolute;width:11%;height:60%;left:85%;top:-36%;background:#fff9c1;clip-path:polygon(50% 0,60% 37%,100% 50%,63% 59%,50% 100%,36% 61%,0 50%,36% 37%)}
+#story.prologue[data-step=ground] :is(#pickLetter,#reachPaper){opacity:1;pointer-events:auto}
+#story.prologue:is([data-step=ground],[data-step=fall]){cursor:pointer}
+#story.prologue button:focus-visible{outline:1px dashed #f8d385;outline-offset:2px}
+#readLetter{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:auto;
+ background:radial-gradient(ellipse at 50% 26%,#10182655,#06162bc9 65%),linear-gradient(transparent,#061327cf);
+ backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:max(1.4dvh,env(safe-area-inset-top)) max(3vw,env(safe-area-inset-left),env(safe-area-inset-right)) max(1dvh,env(safe-area-inset-bottom));gap:3.5dvh}
+.notepaper{position:relative;isolation:isolate;width:min(85vw,88dvh,1060px);flex:none;rotate:-1.45deg;filter:drop-shadow(0 9px 14px #100c0c63);color:#203954;
+ font-size:clamp(18px,min(4.55dvh,4.8vw),46px);text-align:left;letter-spacing:.05em;padding:1.08em 1.47em 1.03em}
+.notepaper:before{content:'';z-index:-1;position:absolute;inset:0;background:var(--texture,none),linear-gradient(92deg,#fff2cc00 46%,#98642c18 49.68%,#fffae8 50%,#fffbe500 57%),linear-gradient(#fff9e500 47%,#b0773d1f 49.65%,#fffcf0ab 50%,transparent 55%),radial-gradient(ellipse at 56% 52%,#fff8e7 19%,#f9edce 75%,#dfc28a);
+ clip-path:polygon(.6% 1%,12% .4%,27% 1.1%,43% .6%,57% 1%,81% .2%,92% .6%,100% .2%,99.3% 29%,99.68% 38%,99.16% 63%,99.77% 88%,99.3% 99%,90% 98.7%,67% 99.5%,50% 98.9%,45% 99.7%,18% 99%,.25% 100%,.66% 79%,.09% 58%,.55% 42%,.22% 10%)}
+#story.prologue .notepaper .signed{text-align:right}
+.letterBundle{display:grid;justify-items:center;flex:none;width:100%;gap:2dvh}
+.unsent{color:#f9e7bd;font:400 clamp(14px,min(3.5dvh,3.8vw),23px)/1.32 var(--serif);letter-spacing:.11em;text-shadow:0 2px 4px #0a1a2b}
+#story.prologue .notepaper{container-type:inline-size;cursor:default}
+#inkText{height:32.2cqw;display:flex;flex-direction:column;justify-content:space-between}
+#story.prologue .notepaper #inkText p{font:400 7.2cqw/1.06 LetterHand,cursive;letter-spacing:0;margin:0;text-indent:0;white-space:nowrap}
+#story.prologue .notepaper #inkText .salutation{font-size:8.3cqw}
+#story.prologue .notepaper #inkText .inkLine{padding-left:2.6cqw}
+#story.prologue .notepaper #inkText .signed{font-size:7.9cqw;color:#1f4060}
+#story.prologue .notepaper #inkText[lang=zh] p{font:400 5.65cqw/1.3 var(--serif)}
+#story.prologue .notepaper #inkText[lang=zh] .signed{font-size:5cqw}
+#story.prologue #translateNote{position:absolute;bottom:.6em;left:1.05em;padding:.25em .55em;min-height:35px;min-width:46px;color:#795635;font:400 clamp(13px,4.65cqw,24px) var(--serif);text-decoration:underline;text-underline-offset:.3em;text-decoration-color:#99724a8a}
+#story.prologue #translateNote:focus-visible{outline-color:#805434}
+#story.prologue .decision{flex:none;font:400 clamp(16px,min(3.8dvh,3vw),33px)/1.53 var(--serif);letter-spacing:.05em;color:#fff5e1;text-shadow:0 2px 6px #020c1b}
+#story.prologue .decision p{font:inherit;margin:0;text-wrap:balance}
+#story.prologue #question{font:400 1.75em/1.25 BrushPen,var(--serif);margin:.33em 0 .15em;color:#ffe7ac;letter-spacing:.065em}
+#story.prologue #reachPaper{font-family:BrushPen,var(--serif);font-weight:400}
+.answers{display:flex;justify-content:center;align-items:center;gap:1.9em}
+#story.prologue .answers button{font:500 1.05em/1.45 var(--serif);padding:.22em .15em;min-height:44px;color:#f3e8d9;white-space:nowrap}
+#story.prologue #openGallery{color:#ffdf92;font-weight:600;border-bottom:1px solid currentColor;border-radius:0;outline:none}
+#story.prologue #openGallery:focus-visible{box-shadow:inset 0 -1px currentColor}
+#story.prologue .answers button:hover{color:#fff}
+#game #story.visitArt[open]{flex-direction:column;align-items:center;justify-content:center;gap:2dvh;padding:0;background:#0d1924}
+#quietPrint{max-width:95%;max-height:74dvh;box-shadow:0 7px 32px #0005}
+#story.visitArt #storyTitle{font:500 clamp(16px,4dvh,30px) var(--serif);margin:0}
+#story.visitArt button{min-height:41px;padding:6px 9px;color:#ffe8bc;font-size:clamp(14px,3.5dvh,20px)}
+#story.visitArt #backToWall{position:absolute;left:max(3vw,env(safe-area-inset-left));top:max(1dvh,env(safe-area-inset-top));text-shadow:0 2px 3px #020f21}
+@media(orientation:portrait){
+ #game.openingNight #architecture{object-position:center}
+ #nightDoor{top:36%;width:min(79vw,52dvh)}
+ #story.prologue #reachPaper{bottom:max(3dvh,env(safe-area-inset-bottom))}
+ #readLetter{gap:5dvh}
+ .notepaper{width:95%;font-size:clamp(15px,4.5vw,29px);padding:1.28em 1em}
+ #story.prologue .decision{font-size:clamp(14px,4vw,24px)}
+ .answers{gap:1.6em}
+}
+@media(orientation:landscape) and (max-height:465px){
+ #readLetter{gap:2.75dvh}
+ #story.prologue .decision{font-size:clamp(15px,4.23dvh,18px)}
+ #story.prologue #question{margin:.22em 0 .07em;font-size:1.67em}
+ .notepaper{width:clamp(332px,93dvh,460px);font-size:clamp(16px,4.85dvh,23px);padding:.94em 1.35em .86em}
+ #story.prologue .decision p{line-height:1.4}
+ #story.prologue .answers button{min-height:39px}
+}
+@media(orientation:landscape) and (max-height:333px){
+ #readLetter{gap:2.3dvh}
+ .notepaper{font-size:16px;padding:.58em 1.48em;width:342px}
+ #story.prologue .decision{font-size:14px}
+ #story.prologue #question{font-size:1.56em;margin:.14em 0 .07em}
+ #story.prologue .answers button{min-height:36px;padding:0 .12em;font-size:15px}
+ #story.prologue #reachPaper{min-height:32px}
+}
+@media(orientation:landscape) and (max-height:270px){
+ #readLetter{gap:1.6dvh}
+ #story.prologue .decision p br{display:none}
+ #story.prologue .decision p{font-size:14px}
+ .notepaper{font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #story.prologue #pickLetter span{animation:letterCall 1.85s ease-in-out infinite}
+ @keyframes letterCall{0%,100%{opacity:.6;scale:.93}50%{opacity:1;scale:1.06}}
+ #readLetter{animation:inkArrive .32s ease-out both}
+ #story.prologue #reachPaper{transition:opacity .5s}
+ #story.prologue .notepaper{animation:layOpen .57s cubic-bezier(.18,.64,.23,1) both}
+ @keyframes layOpen{from{translate:0 6%;scale:.88;rotate:-4deg}to{translate:0 0;scale:1;rotate:-1.45deg}}
+ .decision p{animation:raiseInk .55s .39s both}
+ .decision h2{animation:raiseInk .52s .89s both}
+ .decision .answers{animation:raiseInk .52s 1.08s both}
+ @keyframes hoverPaper{50%{transform:translate(-6%,7%) rotate(6deg)}}
+ @keyframes raiseInk{from{opacity:0;transform:translateY(.46em)}to{opacity:1;transform:none}}
+}
+
+/* A find is lit in place, on the original painting. All visible parts are one touch target. */
+#moment .discovery{
+ position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;
+ color:#fff4d4;font:400 clamp(17px,min(1.57vw,3.4dvh),31px)/1.45 var(--serif);
+ background:radial-gradient(ellipse 56% 80% at 50% 36%,#121f344d,#091727a8 77%,#071426bd),linear-gradient(0deg,#081423cc,transparent 58%);
+ text-shadow:0 1px 6px #071126,0 0 18px #0b1325;outline-offset:-7px;gap:1.1dvh;
+ padding:max(3dvh,env(safe-area-inset-top)) var(--side) max(1dvh,env(safe-area-inset-bottom))
+}
+#moment.discovering #artProps{pointer-events:none}
+#moment .findMark,#moment .clueAward strong{display:flex;align-items:center;justify-content:center;color:#ffde91;font-weight:600;white-space:nowrap}
+#moment .findMark{gap:1.1em;letter-spacing:.33em;padding-left:.33em;font-size:1.04em}
+#moment .findMark:before,#moment .findMark:after,#moment .clueAward strong:before,#moment .clueAward strong:after{content:'';width:4.7em;height:1px;background:linear-gradient(90deg,transparent,#ffe19c);box-shadow:1px 1px 4px #ffe18847}
+#moment .findMark:after,#moment .clueAward strong:after{rotate:180deg}
+#moment .discovery strong{font-size:1.87em;line-height:1.3;letter-spacing:.14em;padding-left:.14em}
+#moment .origin{letter-spacing:.05em}
+#moment .take{color:#ffdf9b;letter-spacing:.09em;border-bottom:1px solid #ffe1a4af;padding:.19em .24em;margin-top:2.7dvh;line-height:1.55}
+#moment .discovery:hover .take{color:#fff6d0}
+.relic{position:relative;display:grid;place-items:center;width:min(38dvh,51vw);aspect-ratio:1;flex:none;isolation:isolate}
+.orbit,.orbit:after,.orbit:before{position:absolute;inset:9%;border-radius:50%;border:1px solid #ffda7bb0;pointer-events:none}
+.orbit{background:radial-gradient(ellipse,#fff6ab8c,#ffc83c4d 39%,#ffd46b15 64%,transparent 72%);box-shadow:0 0 37px #ffcd6a44,inset 0 0 18px #ffef9c26}
+.orbit:before,.orbit:after{content:'';inset:-4% -2%;border-color:#fff5b369 transparent #ffeb9191;rotate:33deg}
+.orbit:after{inset:4% 2%;rotate:-49deg}
+.orbit i{position:absolute;inset:0;rotate:var(--a)}
+.orbit i:after{content:'';position:absolute;left:50%;top:-4%;width:6%;height:10%;background:#fff3ba;clip-path:polygon(50% 0,64% 38%,100% 50%,64% 58%,50% 100%,38% 60%,0 50%,38% 39%)}
+.orbit i:nth-child(3n+2):after{top:9%;width:3%;height:6%}
+.orbit i:nth-child(3n):after{top:-10%;width:3%;height:5%}
+.foundObject{position:absolute;width:65%;rotate:-10deg;filter:drop-shadow(0 6px 4px #08112084) drop-shadow(0 0 11px #ffdf8073)}
+.wheatScene .foundObject{width:83%;rotate:-38deg}
+.roomScene .foundObject{width:76%;rotate:9deg}
+.skyChip,.foundStar{display:block;aspect-ratio:1.12;background-size:290%;background-position:96% 3%;clip-path:polygon(0 6%,19% 10%,26% 4%,52% 6%,60% 11%,82% 3%,98% 8%,93% 22%,100% 52%,92% 64%,96% 88%,66% 97%,53% 88%,35% 95%,20% 92%,3% 100%,7% 69%,1% 54%,6% 36%)}
+#moment .clueAward{position:absolute;left:var(--side);right:var(--side);bottom:calc(var(--bottom) + max(48px,5dvh));pointer-events:none;text-align:center;letter-spacing:.05em;font:400 clamp(16px,min(1.42vw,2.72dvh),26px)/1.6 var(--serif);text-shadow:0 1px 4px #031024,0 0 14px #030e1b}
+#moment .clueAward strong{font-size:1.08em;gap:.8em;letter-spacing:.09em}
+#moment .clueAward strong:before,#moment .clueAward strong:after{width:3em}
+#moment .clueAward em{font:normal .93em Georgia,serif;letter-spacing:.06em}
+#moment.awarded:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#041426ee,transparent 43%);pointer-events:none;z-index:1}
+#moment.awarded :is(#clueAward,#artActions){z-index:2}
+#moment .clueGlint{position:absolute;z-index:4;width:11px;height:11px;background:#ffefb3;box-shadow:0 0 7px 3px #ffe084,0 0 22px 7px #ffb72d;border-radius:50%;opacity:0;translate:-50% -50%;pointer-events:none}
+.foundBoat,.foundStar{position:absolute;pointer-events:none;filter:drop-shadow(0 3px 5px #12151ab5)}
+.foundBoat{width:16vmin;left:70%;top:51%;rotate:-10deg;translate:-50% -50%}
+.foundStar{width:11vmin;top:50%;left:21%;rotate:15deg}
+#moment.skyScene.awarded #artWords{top:53%}
+#game #paper .keptClue{display:grid;gap:3px;color:#5a381f;padding:0 0 8px;margin:5px 0;border-bottom:1px solid #774d2952;font:normal clamp(15px,1.2vw,21px)/1.5 var(--serif)}
+#game #paper .keptClue b{color:#934019}
+#resumeFind{min-height:40px;color:#704113;text-decoration:underline;text-underline-offset:4px}
+@media(orientation:landscape) and (max-height:540px){
+ #moment .discovery{font-size:clamp(15px,4.1dvh,19px);gap:1dvh}
+ #moment .discovery strong{font-size:1.68em}
+ #moment .clueAward{font-size:clamp(14px,3.93dvh,18px);line-height:1.47;bottom:calc(var(--bottom) + 46px)}
+ #moment.awarded:before{background:linear-gradient(0deg,#041223f2, #04122388 20%,transparent 46%)}
+ #moment #artActions{column-gap:clamp(14px,3.2vw,35px)}
+ #moment.skyScene.awarded #artWords{top:48%}
+}
+@media(orientation:landscape) and (max-height:320px){
+ #moment .discovery{font-size:14px;gap:1.2dvh}
+ #moment .discovery strong{font-size:1.55em}
+ #moment .take{margin-top:.6dvh}
+ #moment .relic{width:36dvh}
+ #moment .clueAward{line-height:1.32;bottom:calc(var(--bottom) + 41px)}
+ #moment #artActions button{min-height:40px}
+ #moment.awarded:before{background:linear-gradient(0deg,#041223f2,#041223b3 22%,transparent 48%)}
+}
+@media(orientation:portrait){
+ #moment .origin{max-width:20em;text-wrap:balance}
+ #moment .discovery{gap:1.9dvh}
+ #moment .clueAward{font-size:clamp(14px,3.8vw,23px);text-wrap:balance;bottom:calc(var(--bottom) + 54px)}
+ #moment .clueAward strong{gap:.4em;letter-spacing:.01em}
+ #moment .clueAward strong:before,#moment .clueAward strong:after{width:1.1em}
+ #moment #artActions{display:grid;grid-auto-flow:column;grid-auto-columns:auto;padding-inline:2vw;column-gap:3.2vw}
+ #moment #artActions button,#moment #artActions #artNext{font-size:clamp(13px,3.75vw,22px);letter-spacing:0;white-space:nowrap}
+}
+@media(prefers-reduced-motion:no-preference){
+ #moment .discovery{animation:inkArrive .8s both}
+ .discovery .findMark{animation:raiseInk .65s .15s both}
+ .discovery .relic{animation:uncover .92s cubic-bezier(.28,.72,.3,1.16) both}
+ @keyframes uncover{from{opacity:0;transform:translateY(15%) scale(.46) rotate(-14deg)}to{opacity:1;transform:none}}
+ .discovery .foundObject{animation:hoverPaper 3.2s ease-in-out infinite}
+ .discovery .orbit i:after{animation:sparkle 2.4s var(--delay) ease-in-out infinite}
+ @keyframes sparkle{0%,100%{scale:.4;opacity:.33}50%{scale:1.12;opacity:1}}
+ .discovery strong,.discovery .origin,.discovery .take{animation:raiseInk .57s .47s ease-out both}
+ .discovery .origin{animation-delay:.62s}
+ .discovery .take{animation-delay:.86s}
+ #moment.awarded:before,.foundStar,.foundBoat,#moment .clueAward{animation:raiseInk .65s ease-out both}
+ #moment .clueAward span{display:block;animation:raiseInk .51s .21s ease-out both}
+}
+
+#moment #findWalk{position:absolute;bottom:var(--bottom);left:var(--side);z-index:3;font:500 clamp(14px,1.36vw,22px) var(--serif);color:#fff1c6;text-shadow:0 2px 6px #071224}
+#moment:not(.discovering) #findWalk{display:none}
+#moment #findWalk:after{content:' ↗'}
+#moment #findWalk:hover{text-decoration:underline;text-underline-offset:.35em}
+#game.walking #walkUI{z-index:3}
+#game.walking #stick{touch-action:none}
+#game.walking #clean,#game.walking #leaveWalk{min-height:40px;white-space:nowrap}
+#game.walking.clean #walkUI :is(#stick,#landmarks button){pointer-events:none}
+#game.walking #lookHint{pointer-events:none;max-width:92vw}
+@media(max-width:540px){
+ #game #hallBottom .hallRow:has(#hallWalk:not([hidden])){display:grid;grid-template-columns:auto auto auto;gap:7px 12px}
+ .hallRow #hallWalk{grid-row:2;grid-column:2}
+ .hallRow #goRight{grid-row:1;grid-column:3}
+ #hallBottom #hallWalk{height:39px;font-size:14px}
+ #game.walking #walkUI #wanderTitle{top:calc(var(--top) + 51px);white-space:nowrap}
+}
+@media(orientation:landscape) and (max-height:560px){
+ #game.walking #walkUI #wanderTitle{top:var(--edge-t,9px);white-space:nowrap}
+ #game.walking #wanderTitle small{font-size:12px;letter-spacing:.05em}
+ #game.walking #placeName{font-size:19px;margin-top:2px}
+ #game.walking #walkUI #leaveWalk{top:var(--edge-t,9px);left:var(--edge-l,16px);padding:5px 13px}
+ #game.walking #lookHint{top:18%;font-size:12px;min-width:0;width:max-content;padding:5px 12px}
+ #game.walking #stick{width:84px;height:84px;bottom:var(--edge-b,14px);left:max(5vw,var(--edge-l,16px))}
+ #game.walking #landmarks{bottom:var(--edge-b,12px);left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
+ #game.walking #landmarks button{padding:5px 14px;min-height:42px;font-size:15px}
+ #game.walking #landmarks button:not(#windCall){font-size:26px;width:46px}
+ #game.walking #walkUI #clean{bottom:var(--edge-b,12px);right:var(--edge-r,16px);padding:5px 13px}
+ #moment #artActions{padding-inline:max(1vw,env(safe-area-inset-left),env(safe-area-inset-right));column-gap:clamp(12px,2.7vw,29px)}
+ #moment #artActions button{white-space:nowrap}
+}
+@media(max-width:700px) and (orientation:landscape){
+ #game #hallBottom .hallRow:has(#hallWalk:not([hidden])){gap:8px}
+ #hallBottom:has(#hallWalk:not([hidden])) #hallEnter{min-width:0;font-size:13px}
+ #game.walking #walkUI #wanderTitle{left:40%}
+ #game.walking #lookHint{top:20%}
+ #moment #artActions button,#moment #artActions #artNext{font-size:14px;letter-spacing:0}
+}
+
+/* Keep the invitation on the projected easel as the camera turns. */
+#story.exhibit .last #paintHere{position:absolute;z-index:5;transform:translate(-50%,-50%);gap:.42em;white-space:nowrap;min-height:40px;padding:.3em .87em;color:#fff2c4;font:600 clamp(14px,1.23vw,22px) var(--serif);text-shadow:0 1px 3px #291808;background:#213b35e8;border:1px solid #fbda8be6;border-radius:100px;box-shadow:0 3px 13px #301b0b69}
+#story.exhibit .last #paintHere:hover{background:#945124}
+#paintHere svg{width:1.25em;height:1.25em}
+.last:is(.onlyArt,.verso) #paintHere{display:none}
+@media(orientation:landscape) and (max-height:500px){#story.exhibit .last #paintHere{min-height:34px;font-size:13px}}
+@media(orientation:portrait){#story.exhibit .last #paintHere{min-height:36px;font-size:13px}}
+#atelier,#inscription{color:#fff2ce;border:none;padding:0;font-family:'Microsoft YaHei',system-ui,sans-serif}
+#atelier{position:fixed;inset:0;margin:0;width:100%;height:100%;max-height:none;max-width:none;overflow:hidden;background:radial-gradient(ellipse at 55% 44%,#234e5573,#0a222ccf),linear-gradient(125deg,#193746c4,#102f3dda);--gap:clamp(10px,2.2vw,40px);--room:min(3vw,6dvh);--tools:clamp(126px,20vw,310px);--size:clamp(14px,min(1.3vw,3.7dvh),20px)}
+#atelier::backdrop{background:#0a2334a1;backdrop-filter:blur(14px)}
+#atelier .studio{position:relative;display:grid;width:100%;height:100%;grid-template-columns:minmax(0,1fr) minmax(0,min(57vw,104dvh)) minmax(0,1fr);align-items:center;justify-items:center;gap:var(--gap);padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));font-size:var(--size)}
+.studio .pigments,.studio .instruments{display:flex;align-items:center;flex-direction:column;justify-content:space-evenly;height:min(92dvh,730px);width:min(var(--tools),100%);min-width:0}
+.studio .stand{width:100%;position:relative}
+.studio .paperFrame{box-sizing:content-box;position:relative;background:var(--texture),#fff3d8;box-shadow:0 1px 1px #ffd897,inset 0 0 15px #99552018,0 0 0 6px #88502c,0 0 0 8px #bb8149,0 6px 0 8px #532e20,0 12px 28px #061521c9;aspect-ratio:1024/836}
+.studio .paperFrame:before{content:'';position:absolute;left:50%;top:-.99em;translate:-50%;width:21%;height:1.05em;border-radius:2px;background:radial-gradient(circle at center,#784526 1.8%,#f5cb6f 2.2%,#c99646 4%,transparent 5%),linear-gradient(#d7974d,#95522b 42%,#723818);border-bottom:2px solid #401a0a;box-shadow:0 2px 4px #49231280;pointer-events:none;z-index:1}
+.studio .paperFrame:after{content:'';position:absolute;inset:auto -3% -15px;height:10px;pointer-events:none;background:linear-gradient(#e3aa5b,#975327 34%,#573020);border-radius:1px;box-shadow:0 4px 9px #03191e77}
+#giftPaper{touch-action:none;cursor:crosshair;-webkit-touch-callout:none}
+#atelier[data-tool=note] #giftPaper{cursor:text}
+#atelier #dearVincent{margin:0;color:#ffdf93;font:400 clamp(25px,min(3.7vw,8dvh),56px)/1.15 LetterHand,cursive;white-space:nowrap;rotate:-4deg}
+#atelier button{font-size:inherit;min-height:36px;gap:4px}
+#atelier button:disabled{cursor:default;opacity:.38}
+#atelier button:hover:enabled{color:#ffe39a}
+#atelier button:focus-visible{outline-offset:1px;outline-color:#ffdf93}
+#atelier svg{height:1.42em;width:1.42em}
+#atelier #studioBack{align-self:flex-start;gap:8px;color:#f4e4bf;font-size:1.04em}
+#paintshelf{display:grid;grid-template-columns:repeat(2,1fr);place-items:center;width:min(100%,158px);row-gap:clamp(0px,1.1dvh,14px);column-gap:.42em}
+#atelier #paintshelf button{min-height:0;position:relative;width:min(7vw,10dvh,66px);aspect-ratio:1;border-radius:50%;border:1.5px solid transparent}
+#paintshelf button:before{content:'';position:absolute;inset:9%;border-radius:60% 42% 55% 42%;rotate:12deg;background:radial-gradient(ellipse 64% 15% at 50% 15%,#ffffff94,transparent 75%),linear-gradient(144deg,#ffffff22,transparent 55%,#30190950),var(--pigment);box-shadow:0 3px 4px #05192491,inset 1px 1px 1px #ffedc766,inset -1px -2px 1px #0003}
+#paintshelf button:nth-child(3n):before{rotate:-25deg}
+#atelier #paintshelf button[aria-pressed=true]{border-color:#fff2c6;box-shadow:0 0 0 2px #f6cf7a55}
+#customHue{display:flex;align-items:center;justify-content:center;gap:.65em;cursor:pointer;position:relative;min-height:36px;white-space:nowrap}
+#customHue:before{content:'';display:block;width:1.28em;aspect-ratio:1;border:1px solid #fff8;border-radius:50%;background:conic-gradient(#f84,#fd6,#3b8,#19c,#747ad1,#f84)}
+#customHue input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.studio .instruments>div{display:flex;width:100%;align-items:center;justify-content:space-evenly}
+.studio .instruments button{padding:.38em 0;flex:1;flex-direction:column;white-space:nowrap}
+.studio .inkGroup button,.studio .edits button{font-size:.91em!important}
+.studio .inkGroup button[aria-pressed=true]{color:#ffda81;background:#ffdc971f;box-shadow:inset 0 -2px #ffda81;border-radius:3px 3px 0 0}
+.studio .widths{border-block:1px solid #fce3ae44;padding-block:.3em}
+.studio .widths i{aspect-ratio:1;border-radius:50%;background:currentColor}
+.studio .widths [aria-pressed=true] i{box-shadow:0 0 0 4px #183545,0 0 0 5px #ffd87c;background:#ffd87c}
+#inkHint{margin:0;min-height:2.7em;text-align:center;line-height:1.55;font-size:.9em;opacity:.88;text-wrap:balance}
+.studio .giveActions{flex-direction:column;gap:clamp(3px,1dvh,14px)}
+#atelier #inkSave{flex-direction:row;gap:7px;font-size:.92em}
+#atelier #giveArt{width:100%;max-width:230px;border-radius:4px;min-height:43px;padding:.72em .25em;background:#fadd91;color:#143440;font-size:1.11em;font-weight:600;box-shadow:0 4px 13px #031c2988}
+#atelier #giveArt:hover:enabled{background:#fff0ae;color:#152e31}
+#inscription{width:min(460px,92vw);background:var(--texture),#fff3d8;padding:1.4em;color:#244354;box-shadow:0 8px 36px #08172894;border-radius:5px}
+#inscription::backdrop{background:#071f31a6}
+#inscription label{display:block;font-weight:600}
+#inscription input{display:block;border:0;border-bottom:1px solid #9c7148;width:100%;margin:.7em 0 1em;padding:.43em .22em;background:#fffcf17d;user-select:text;-webkit-user-select:text;font:18px var(--serif);color:#112f42;outline-color:#b57837}
+#inscription form div{display:flex;justify-content:flex-end;gap:1em}
+#inscription button{min-height:40px;padding:5px 1em}
+#inscription [type=submit]{border-radius:3px;background:#184552;color:#ffffe5}
+@media(max-height:410px) and (orientation:landscape){
+ #atelier{--size:13px;--gap:clamp(13px,2.8vw,28px)}
+ #atelier .studio{grid-template-columns:minmax(0,1fr) minmax(0,min(52vw,102dvh)) minmax(0,1fr)}
+ #atelier #dearVincent{font-size:min(4vw,7.5dvh)}
+ #atelier .pigments,#atelier .instruments{height:100%}
+ #atelier #paintshelf{row-gap:.48dvh;max-width:122px}
+ #atelier #paintshelf button{width:min(7.4vw,11.75dvh)}
+ #atelier #inkHint{font-size:12px;min-height:2.3em}
+ #atelier #giveArt{min-height:38px}
+ #atelier .widths{padding:0}
+}
+@media(max-aspect-ratio:6/5){
+ #atelier .studio{grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;padding:12px max(14px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));--size:14px}
+ #atelier .pigments,#atelier .instruments{width:100%;height:auto;max-width:640px;display:grid;align-items:center}
+ #atelier .pigments{grid-template-columns:1fr auto 1fr}
+ #atelier #dearVincent{font-size:clamp(24px,7vw,36px)}
+ #atelier #studioBack{justify-self:start}
+ #atelier #customHue{grid-column:3;grid-row:1;font-size:12px;justify-self:end}
+ #atelier #paintshelf{grid-column:1/-1;grid-template-columns:repeat(10,1fr);column-gap:0;width:100%;margin-top:5px}
+ #atelier #paintshelf button{width:min(8.9vw,5dvh)}
+ #atelier .stand{width:min(95%,calc((100dvh - 290px)*1.22),75vh)}
+ #atelier .instruments{grid-template-columns:1fr 1.05fr;gap:3px 10px}
+ #atelier .widths{border:0}
+ #atelier .instruments .edits{grid-row:2;grid-column:1}
+ #atelier .giveActions{grid-column:1/-1;flex-direction:row}
+ #atelier #inkHint{display:grid;place-items:center;font-size:12px}
+ #atelier .instruments .edits button{font-size:12px!important}
+}
+
+/* A small, offline set shared by the museum, journal and overlays. */
+
+
+
+:root{
+ --ui:WindMarker,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+ --journal:WindJournal,var(--ui);
+ --display:GalleryDisplay,Georgia,var(--ui);
+ --serif:var(--ui);--title:var(--ui)
+}
+#game{--book:var(--ui);--book-face:var(--display)}
+html,body,#game,#atelier,#inscription,#game #moment #artWords,#game #story.prologue,#motionPanel,#card,#galleryHelp{font-family:var(--ui)}
+#game #story.prologue{--serif:var(--ui)}
+#game #story.prologue .notepaper #inkText[lang=zh] p{font-family:var(--journal)}
+#game #story.prologue #reachPaper,#game #story.prologue #question{font-family:var(--ui);letter-spacing:.07em}
+#game #story.prologue #question{font-size:1.36em;margin:.54em 0 .4em}
+#game #story.prologue .decision p{color:#eee8d9;font-size:.96em;letter-spacing:.035em}
+#game #story.prologue .unsent{font-family:var(--ui);letter-spacing:.16em;color:#f3e5c8}
+#game #story.prologue .answers{gap:1.35em}
+#game #story.prologue .answers button{padding:0 1em;letter-spacing:.08em;font-size:.95em;border-radius:2em}
+#story.prologue #openGallery{background:#ffdf9a;color:#132e37;border:none}
+#story.prologue #openGallery:hover{background:#ffecca}
+#story.prologue #openGallery:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#story.quiet .voices h2{font-weight:400;letter-spacing:.045em}
+#story.quiet .voices button{color:#ffde9d;font-size:clamp(16px,min(1.6vw,4.6dvh),30px)}
+#story.quiet .voices button+button{color:#e2ded1}
+#story.quiet .voices button:hover{color:white}
+#story.quiet .voices button:focus-visible{outline:1px solid #fff2be;outline-offset:3px;border-radius:1.6em}
+
+/* A museum caption stays within its own bay even with two long titles side by side. */
+#game #artTrack .wallText{
+ width:98%;white-space:normal;line-height:1.12;text-align:center;text-wrap:balance;
+ font-family:var(--display);font-size:clamp(11px,min(1.66vw,3.42dvh),27px);letter-spacing:0;
+ color:#392d26;text-shadow:0 1px 2px #fff4e4b3
+}
+#game #artTrack .wallText b{font-weight:400}
+#artTrack .wallText:after{height:1.5px;bottom:-.28em;background:#9a602f}
+#artTrack .work[aria-pressed=true] .wallText:after{width:1.6em}
+#artTrack .hallCheck{position:absolute;z-index:2;right:-.48em;top:-.48em;width:1.65em;height:1.65em;font:600 clamp(11px,1.85dvh,21px)/1 var(--ui);color:#fff4c5;background:#224b4d;border:1px solid #f9deaa;box-shadow:0 2px 6px #36170642}
+#artTrack .hallCheck.pending{background:#834127}
+#readOpening{font-family:var(--display);font-weight:400;letter-spacing:.01em;color:#3c322b}
+#game.inMuseum nav :is(button,#journal),#readOpening,#game #missionText{font-weight:400}
+#game #missionText{color:#473728;font-variant-numeric:tabular-nums;letter-spacing:.1em;border-radius:2em}
+#game #museum #hallEnter,#game #museum #hallWalk,#game #museum #rescue{border-radius:3em;letter-spacing:.09em;font-weight:400}
+#game #museum #hallEnter{min-width:clamp(128px,14vw,280px);background:#153d40;color:#fff3cf;border:1px solid #ffedbeaa;box-shadow:0 4px 18px #261a124a}
+#game #museum #hallEnter:hover,#game #museum #rescue:hover{background:#215657}
+#game #museum #hallWalk{background:#fff8e9ec;color:#193e42;border:1px solid #fff1d2}
+#game #museum #rescue{background:#20494a;font-size:clamp(12px,min(1.19vw,3.65dvh),22px)}
+#hallBottom #galleryHelp{font-weight:400;letter-spacing:.045em}
+#game #hallBottom :is(#goLeft,#goRight){color:#193e42;border:1px solid #fff0cf;background:#fff8e7df;box-shadow:0 3px 8px #30180333}
+#game #hallBottom :is(#goLeft,#goRight):hover{background:#fffefa}
+#game #salon h1{font-family:var(--display);white-space:normal;text-wrap:balance;font-size:clamp(23px,min(3.6vw,6vh),70px);line-height:1.1;letter-spacing:0}
+#game #salon .sub{font-family:var(--display);font-style:normal}
+#game #plate #plateName strong,#game #paper #titlePage,#game #repair h2,#game #story.visitArt #storyTitle,#game #card #chapter,#game #wanderTitle small{font-family:var(--display);letter-spacing:0;font-weight:400;line-height:1.15;text-wrap:balance}
+#game #plate #plateName em{font:400 .85em/1.7 var(--ui);letter-spacing:.05em}
+#game #paper #titlePage{font-size:clamp(24px,2.6vw,44px)}
+#game #plate #plateName strong{font-size:clamp(16px,1.7vw,27px)}
+#game #letterTag,#game #passage p,#game #paper .keptClue{font-family:var(--ui)}
+#game #letterTag{letter-spacing:.07em}
+#game #passage small{font-size:.73em}
+#game #card #chapter{white-space:normal;letter-spacing:.01em}
+#game #card{--body-face:var(--ui)}
+#game #card #choices button,#game #paper #response button,#game #tools button,#game #leaveRepair,#game #plate #paste{border-radius:2em}
+#game #walkUI #wanderTitle small{font-size:clamp(12px,1.3vw,21px);letter-spacing:.01em;white-space:nowrap}
+#game #moment #artWords{font-weight:400;letter-spacing:.045em;rotate:0deg}
+#game #moment .findMark{font-size:.88em;letter-spacing:.22em;font-weight:400}
+#game #moment .discovery strong{letter-spacing:.075em;font-size:1.61em;font-weight:400}
+#game #moment .discovery .origin{font-size:.93em;color:#f8efdb}
+#game #moment .take{border:0;background:#ffdf9a;color:#122f36;text-shadow:none;padding:.45em 1.42em;font-size:.96em;border-radius:2em}
+#game #moment .clueAward strong{font-weight:400;letter-spacing:.03em;color:#ffe2a0}
+#game #moment .clueAward em{font-family:var(--display);font-size:.89em;letter-spacing:0}
+#game #moment .clueAward span{font-size:.94em;letter-spacing:.035em}
+#game #moment #artNext{background:#ffe2a4;color:#152f38;text-shadow:none;border-radius:2em;padding:0 1.25em;font-weight:400;letter-spacing:.06em}
+#game #moment #artNext:before{display:none}
+#game #moment #artActions{gap:clamp(13px,3.2vw,46px)}
+#story.exhibit .last #paintHere{background:#112f39db;border-color:#ffe5a6a6;box-shadow:0 2px 14px #24120245;color:#fff7de;font-weight:400;letter-spacing:.045em}
+#story.exhibit .last #paintHere svg{height:1.3em;color:#ffe5a6}
+#story.exhibit .last #paintHere:hover{background:#21484a}
+@media(max-aspect-ratio:117/100){
+ #game #artTrack .wallText{font-size:clamp(15px,min(4.5vw,2.48dvh),26px)}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #game #artTrack .wallText,.mobile #game.inMuseum #artTrack .wallText{font-size:clamp(11px,min(1.78vw,3.26dvh),18px)}
+ #game #readOpening{font-size:clamp(14px,1.95vw,18px)}
+ #game #plate #plateName strong{font-size:clamp(14px,3.9dvh,20px)}
+ #game #paper #titlePage{font-size:clamp(20px,5.25dvh,28px)}
+ #game #moment #artNext{min-height:36px}
+ #game #moment .discovery strong{font-size:1.49em}
+}
+@media(max-width:400px){
+ #game #moment #artActions{gap:11px}
+ #game #moment #artNext{padding:0 .85em}
+ #game #moment #artActions button{font-size:14px}
+ #game #moment .clueAward strong:before,#game #moment .clueAward strong:after{display:none}
+ #game #hallBottom .hallRow{gap:8px}
+ #game #museum #hallEnter{min-width:0;padding:0 1.15em}
+ #game #museum #hallWalk{padding-inline:.9em}
+}
+@media(orientation:landscape) and (max-width:760px){
+ .mobile #game.inMuseum #memoryGate{left:34%;top:var(--edge-t);height:38px}
+ .mobile #game.inMuseum #rescue{height:33px;min-height:0;padding-inline:1em}
+ .mobile #game.inMuseum nav #motionButton{width:37px;padding:0}
+ .mobile #game.inMuseum nav #motionButton span{display:none}
+}
+@media(orientation:portrait) and (max-height:700px){
+ .mobile #game.inMuseum #galleryHelp{display:none}
+ #game #hallBottom .hallRow:has(#hallWalk:not([hidden])){display:flex;gap:7px}
+ #game #museum #hallEnter,#game #museum #hallWalk{font-size:13px;min-width:0;height:40px;padding:0 .93em}
+}
+@media(orientation:portrait) and (max-height:680px){
+ .last{--head:max(5.8dvh,env(safe-area-inset-top))}
+ .last article{background:linear-gradient(#071d36e0,#0b2646a8 25%,transparent 40%,transparent 63%,#061627e6)}
+}
+@media(orientation:landscape) and (max-width:720px){
+ #story.exhibit .last article #received{font-size:14px}
+}
+
+/* Handwriting in the child's diary, marker lettering for playable controls. */
+#game #story.prologue .decision p,#game #story.prologue #question,#game #story.quiet .voices h2,
+#game #story.exhibit .endHeading p,#game #story.exhibit .last article #received,
+#game #story #canvasBack .backCard p,#game #moment #artWords,#game #moment .discovery strong,
+#game #paper #passage p,#game #paper .keptClue span,#game #paper .note span,#game #liner,
+#game #wash,#game #flash,#game #clue,#game #receipt,#game #lookHint{font-family:var(--journal);font-weight:400}
+#game #hint,#game #receipt,#game #dash,#game #action,#game #keys,#game #clue,#game #flash,
+#game #moment #artActions button,#game #story .endActions button,#game #story #paintHere,
+#game #museum button,#game #response button,#game #studioBack,#game #giveArt,#game #motionPanel,
+#game #plate #paste,#game #landmarks button{font-family:var(--ui);font-weight:400}
+#game #moment #artWords{font-size:clamp(20px,min(3.3vw,5.45dvh),50px);line-height:1.5;letter-spacing:.025em}
+#game #story.exhibit .endHeading p{font-size:1.08em;letter-spacing:.01em}
+#game #story.exhibit .endHeading p strong{font-size:1.06em}
+#game #story.exhibit .endHeading small{font-size:clamp(9px,.64em,13px)}
+#game #story.prologue .decision p{font-size:1.03em;line-height:1.42;letter-spacing:.015em}
+#game #story.prologue #question{font-size:1.45em;line-height:1.18;margin:.32em 0 .25em}
+#game #paper #passage p,#game #paper .keptClue span,#game #paper .note span{font-size:1.07em;letter-spacing:.012em;line-height:1.54}
+#game #moment .discovery .origin{font-size:.97em;letter-spacing:.02em}
+#game #moment .discovery strong{font-size:1.63em;letter-spacing:.05em}
+#game #moment .clueAward strong{font-size:1.12em}
+#game #moment .clueAward span{font-size:1em;line-height:1.46}
+#game #story.exhibit .last .endActions button{letter-spacing:.035em}
+@media(orientation:landscape) and (max-height:550px){
+ #game #story.exhibit .last article #received{font-size:clamp(16px,4.75dvh,22px)}
+ #game #story.exhibit .last .endActions button,#game #story.exhibit .last #paintHere{font-size:clamp(13px,3.76dvh,16px)}
+ #game #moment .discovery strong{font-size:clamp(20px,5.6dvh,27px)}
+ #game #moment .clueAward strong{font-size:clamp(15px,4.42dvh,21px)}
+ #game #moment #artActions button,#game #hint{font-size:clamp(13px,3.82dvh,16px)}
+ #game #story.quiet .voices h2{font-size:clamp(19px,5.5dvh,27px)}
+ #game #story.prologue .decision p{font-size:.98em}
+ #game #story.prologue .answers button{font-size:clamp(14px,3.86dvh,17px)}
+}
+@media(orientation:portrait){
+ #game #moment #artWords{font-size:clamp(19px,5.6vw,36px)}
+ #game #story.exhibit .endHeading p{font-size:1.12em}
+ #game #story.exhibit .last .endActions button{font-size:clamp(13px,3.65vw,19px)}
+ #game #story.exhibit .last #paintHere{font-size:clamp(14px,3.65vw,20px)}
+ #game #story.prologue .decision p{font-size:clamp(15px,4.5vw,25px)}
+ #game #moment .clueAward strong{font-size:clamp(15px,4.35vw,23px)}
+}
+/* Collection and combo feedback live with the map's original pickup icon. */
+#paintFX,.joiningLight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#game #paint{font-family:var(--ui);gap:7px;white-space:nowrap}
+#paint .pointLabel{display:flex;align-items:baseline;gap:4px;padding-left:.72em;margin-left:.18em;border-left:1px solid #fff5c45e;font:14px var(--ui);color:var(--collect)}
+#paint #goal{display:none}
+#runPoints{display:inline-block;font:600 23px/1.05 Georgia,serif;font-variant-numeric:tabular-nums}
+#chain{position:absolute;top:calc(100% + 46px);left:0;padding:.37em .75em .48em;font-size:14px;letter-spacing:.05em;color:#fff6da;background:#122433df;border-radius:2px;overflow:hidden;box-shadow:0 2px 6px #06191a45}
+#chain:after{content:'';position:absolute;inset:auto 0 0;height:2px;background:var(--collect);transform-origin:left;transform:scaleX(var(--left))}
+#chain.surge{color:var(--collect);border:1px solid var(--collect);box-shadow:0 0 11px #ffce7044}
+@media(max-width:940px),(max-height:540px){
+ #game #paint{gap:5px;padding:4px 9px}
+ #paint .pointLabel{font-size:12px;padding-left:7px}
+ #paint #count,#paint #runPoints{font-size:19px}
+ #chain{font-size:12px;top:calc(100% + 37px)}
+}
+@media(max-width:740px){
+ #game #paint small:first-of-type{display:none}
+ #game #paint{gap:4px;padding-inline:6px}
+ #game #paint svg{width:17px}
+ #paint #count,#paint #runPoints{font-size:17px}
+}
+@media(max-width:520px) and (orientation:portrait){
+ #chain{top:calc(100% + 35px);font-size:11px}
+ #game #track{top:calc(var(--top) + 110px)}
+}
+.rating{color:#ffda84;letter-spacing:.09em;white-space:nowrap;font-family:Georgia,'Segoe UI Symbol',serif}
+.rating i{font-style:normal;opacity:.64}
+#game #museum #myJourney{position:absolute;left:max(3vw,env(safe-area-inset-left));bottom:max(3dvh,env(safe-area-inset-bottom));z-index:3;display:grid;justify-items:start;gap:2px;font:clamp(13px,min(1.3vw,2.6dvh),23px)/1.2 var(--ui);color:#fff7de;text-shadow:0 1px 5px #231606;letter-spacing:.06em;padding:.48em .95em;background:#2d231cb8;border:1px solid #ffd9905c;border-radius:3px}
+#myJourney b{font-weight:400;color:#ffdf99;font-size:1.16em;letter-spacing:.035em}
+#game #museum #myJourney:hover{background:#193d3f}
+#game.openingNight #myJourney{visibility:hidden}
+#game #artTrack .wallScore{position:absolute;top:6px;left:50%;translate:-50% -100%;color:#482712;font:clamp(10px,min(1.15vw,2.76dvh),24px)/1.4 var(--ui);background:#fff4dcbc;padding:1px .57em;border-radius:2px;white-space:nowrap;box-shadow:0 1px 4px #39180918}
+#artTrack .wallScore .rating,.journeyPage .rating,#response .rating{color:#a35b17}
+#game #artTrack .goldTrim .mould{background:linear-gradient(130deg,#8a5421,#ffdf80 17%,#ad762d 39%,#fcca62 78%,#71401f);box-shadow:0 3px 6px #24150774,0 0 13px #ffedaa}
+@media(max-height:320px) and (orientation:landscape){
+ #game #artTrack .wallScore{top:13px;background:#fff5daeb;line-height:1.12}
+}
+@media(max-width:720px) and (orientation:landscape){
+ #game #museum #myJourney{font-size:11px;left:1vw;padding:.55em .6em;bottom:2.5dvh}
+}
+@media(orientation:portrait){
+ #game #museum #myJourney{left:50%;translate:-50% 0;display:flex;gap:1em;bottom:auto;top:20dvh;color:#143e41;background:#fff1d9de;border-color:#aa71394a;text-shadow:none}
+ #game #museum #myJourney b{font-size:1em;color:inherit}
+ #game #museum #myJourney:hover{color:white}
+}
+#game #story.journey{background:radial-gradient(ellipse at 15% 40%,#1f4952,#112838 70%);padding:4vmin;color:#183433}
+.journeyPage{margin:auto;width:min(93vw,1380px);background:var(--texture),#fff4d9;box-shadow:0 14px 46px #030f19a3;padding:clamp(14px,4.5vmin,52px);font:clamp(14px,min(1.45vw,2.4dvh),22px)/1.4 var(--ui);border-radius:2px}
+.journeyPage header,.journeyPage footer{display:flex;align-items:center;justify-content:space-between;gap:2vw}
+.journeyPage h2{font:400 1.75em/1.25 var(--journal);margin:0 0 .12em}
+.journeyPage header span,.journeyPage footer{font-size:.9em;color:#6b5943}
+.journeySum{margin-left:auto;color:#165857;font:normal 1.8em Georgia,serif}
+.journeySum small{font:normal .55em var(--ui)}
+.journeyPage button{font:inherit;color:#164a4a}
+.journeyPage button:is(:hover,:focus-visible){background:#dfca9861}
+#journeyGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3vw;border-block:1px solid #aa906459;margin:2.3vmin 0;padding:2.3vmin 0}
+#journeyGrid button{display:grid;justify-items:center;grid-template-rows:auto 1fr auto auto auto;gap:.27em;padding:.45em .18em .62em;font:inherit;color:#283637;transition:background .2s}
+#journeyGrid img{height:min(13.5vw,26dvh,228px);width:100%;object-fit:contain;filter:drop-shadow(0 2px 3px #5125013a);margin-bottom:.31em}
+#journeyGrid strong{font-weight:400;font-size:1.1em}
+#journeyGrid .jStatus{font-size:.9em;color:#8e4524}
+.journeyPage footer span{max-width:68%}
+.journeyPage footer b{font-weight:400;color:#945127}
+#game #story #revealGift,#game #story #leaveScores{padding:.5em .96em;border:1px solid #13555577;border-radius:2em;font-size:.95em}
+#game #story #revealGift{background:#184244;color:#ffebb2}
+#response .scoreRecord{padding:.48em .8em;background:#906c2812;color:#554331;margin:.25em 0 .7em;font-size:.94em}
+@media(max-height:520px){
+ .journeyPage{padding:3vmin;font-size:clamp(11px,3.3dvh,15px)}
+ .journeyPage h2{font-size:1.45em}
+ #journeyGrid{margin:1.6vmin 0;padding:1.2vmin 0}
+ #journeyGrid button{gap:.13em}
+}
+@media(orientation:portrait){
+ .journeyPage{font-size:clamp(12px,3.3vw,21px)}
+ #journeyGrid{grid-template-columns:repeat(2,1fr)}
+ #journeyGrid img{height:clamp(80px,13dvh,215px)}
+ .journeyPage header{flex-wrap:wrap}
+ .journeySum{font-size:1.35em}
+ .journeyPage footer{flex-direction:column;align-items:start}
+ .journeyPage footer span{max-width:none}
+}
+#game #moment.assembling{background:radial-gradient(ellipse at 43% 25%,var(--sceneHue),#112234 91%)}
+#game #moment.assembling:not(.skyScene) #artWorld{visibility:visible;opacity:.16;filter:blur(18px)}
+#game #moment .puzzleTitle{position:absolute;top:max(2vh,env(safe-area-inset-top));left:21%;right:21%;min-height:42px;display:flex;align-items:center;justify-content:center;gap:1.4em;font:clamp(14px,min(1.45vw,3.7dvh),26px)/1.25 var(--ui);text-shadow:0 1px 4px #15222c;pointer-events:none}
+.puzzleTitle span+span{color:#ffe3a7;font-size:.91em}
+#game #moment .skyTools{gap:1.3vw;justify-content:start;z-index:2}
+#game #moment #compareSky{margin-left:auto}
+#game #moment .paperAssists{display:flex;gap:1.1vw}
+#game #moment .paperAssists button{color:#ffda88}
+#game #moment.assembling #artGuide{bottom:calc(var(--bottom) + 2px);left:28%;right:17%;letter-spacing:.02em;font-size:clamp(12px,min(1.4vw,3.4dvh),22px);min-height:39px;display:grid;align-items:center;padding:0;line-height:1.3}
+#game #moment.assembling:has(#fitPair:not([hidden])) #artGuide{left:36%;right:15%}
+#game #moment.assembling:has(.paperAssists button:only-child) #artGuide{left:20%;right:20%}
+#moment .paperGroup.pickHere{filter:drop-shadow(0 0 2px white) drop-shadow(0 0 11px #ffd276) brightness(1.32)}
+#moment .paperGroup.pickHere .scrap canvas{outline:3px solid #fff7b8}
+#game #moment .joiningLight{z-index:8;pointer-events:auto}
+#game #moment .failedPoints{position:absolute;top:30%;width:100%;text-align:center;font:clamp(13px,min(1.7vw,3.2dvh),26px) var(--ui);text-shadow:0 1px 8px #001122}
+@media(max-width:760px),(max-height:340px){
+ #game #moment .puzzleTitle{font-size:12px;gap:.7em}
+ #game #moment .skyTools,#game #moment .paperAssists{gap:7px}
+ #game #moment .skyTools button{padding:0 2px;font-size:12px;letter-spacing:0}
+ #game #moment.assembling #artGuide{font-size:12px;left:29%;right:16%}
+ #game #moment.assembling:has(#fitPair:not([hidden])) #artGuide{left:39%}
+}
+@media(max-aspect-ratio:11/10){
+ #game #moment .puzzleTitle{flex-direction:column;gap:2px;text-align:center;left:25%;right:25%}
+ #game #moment.assembling #artGuide,#game #moment.assembling:has(#fitPair:not([hidden])) #artGuide{left:3%;right:3%;bottom:calc(var(--bottom) + 46px)}
+ #game #moment.assembling .skyTools{justify-content:space-evenly;gap:2px}
+ #game #moment .skyTools #compareSky{margin:0}
+ #game #moment.assembling .skyReference{height:calc(100% - 164px);top:70px}
+}
+#game #moment #scoreCard{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:5.6vw;background:linear-gradient(108deg,#0a1a2ac2,#102431f7 73%);font:clamp(14px,min(1.7vw,3.7dvh),28px)/1.45 var(--ui);padding:11dvh var(--side) 5dvh}
+#scoreCard figure{margin:0;text-align:center;width:min(43vw,78dvh)}
+#scoreCard img{display:block;width:100%;height:auto;max-height:58dvh;object-fit:contain;filter:drop-shadow(0 8px 20px #06131da6)}
+#scoreCard figcaption{font:1.05em var(--journal);color:var(--collect);margin-top:1em}
+#scoreCard article{text-align:left;min-width:29vw}
+#scoreCard .restoredLabel{color:var(--collect);letter-spacing:.13em;font-size:.93em}
+#scoreCard h2{font:400 1.76em/1.4 var(--journal);margin:.14em 0 .21em;letter-spacing:.03em}
+#scoreCard .scoreTotal{display:flex;align-items:center;gap:1.4em;padding:.36em 0 .5em;border-block:1px solid #fcefc03d}
+#scoreCard .rating{font-size:1.4em}
+#scoreCard b{font:normal 1.8em/1.25 Georgia;color:#ffe2a1}
+#scoreCard b small{font:.54em var(--ui)}
+#scoreCard p{margin:.46em 0;color:#f5f2de}
+#scoreCard p.scoreBest{font-size:.92em;color:var(--collect)}
+#game #moment #scoreContinue{font:1.08em var(--ui);color:#162b34;background:#ffe4a6;min-height:38px;letter-spacing:.06em;border-radius:2em;padding:.57em 1.42em;margin-top:.58em}
+#game #moment #scoreContinue:hover{background:#fff2c8}
+@media(max-height:420px){
+ #game #moment #scoreCard{font-size:clamp(12px,3.55dvh,16px)}
+ #scoreCard h2{font-size:1.55em}
+ #scoreCard p{margin:.32em 0}
+}
+@media(max-height:330px){
+ #scoreCard article .restoredLabel{display:none}
+ #game #moment #scoreCard{padding-block:8dvh 1dvh}
+ #scoreCard .scoreTotal{padding:.1em 0}
+ #game #moment #scoreContinue{min-height:34px;margin-top:.24em;padding-block:.42em}
+}
+@media(max-aspect-ratio:1/1){
+ #game #moment #scoreCard{flex-direction:column;text-align:center;font-size:clamp(12px,2dvh,23px);padding-block:10dvh 3dvh;gap:3dvh}
+ #scoreCard article{text-align:center}
+ #scoreCard figure{width:min(78vw,51dvh)}
+ #scoreCard img{max-height:31dvh}
+ #scoreCard figcaption{margin-top:.5em}
+ #scoreCard .scoreTotal{justify-content:center}
+}
+
